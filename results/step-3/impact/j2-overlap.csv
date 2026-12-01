@@ -1,0 +1,7 @@
+﻿first,second,same_file_line,interpretation
+SQLInspect,Manual,0,"Same source location only, not necessarily same SQL or execution layer"
+SQLInspect,Execution candidate,0,"Same source location only, not necessarily same SQL or execution layer"
+SQLInspect,Literal candidate,0,"Same source location only, not necessarily same SQL or execution layer"
+Manual,Execution candidate,9,"Same source location only, not necessarily same SQL or execution layer"
+Manual,Literal candidate,3,"Same source location only, not necessarily same SQL or execution layer"
+Execution candidate,Literal candidate,2,"Same source location only, not necessarily same SQL or execution layer"
