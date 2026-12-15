@@ -1,0 +1,15 @@
+﻿first,second,path,line
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/bus/alert/FileToTableNotification.java,97
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/bus/alert/FileToTableNotification.java,148
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/bus/alert/NotificationBUS.java,78
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,243
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,325
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,454
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,498
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,500
+Manual,Execution candidate,code/plandora/reference/r348/java/com/pandora/gui/struts/action/DbAction.java,75
+Manual,Literal candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,486
+Manual,Literal candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,498
+Manual,Literal candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,500
+Execution candidate,Literal candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,498
+Execution candidate,Literal candidate,code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,500
