@@ -1,0 +1,25 @@
+﻿table,ddl_lines,columns,explicit_not_null,explicit_null,nullability_unspecified,primary_key,pk_width,internal_fk,j1_passed,internal_fk_evidence,review_possible_references,review_small_domains,split_date
+company,100-110,8,2,6,0,id,1,0,0,,,,False
+tool_user,112-133,19,7,9,3,id,1,4,4,user_department (L1009) | user_area (L1011) | user_function (L1013) | user_company (L1015),,,False
+department,135-140,3,1,0,2,id,1,0,0,,,,False
+function,142-147,3,1,0,2,id,1,0,0,,,,False
+area,149-154,3,1,0,2,id,1,0,0,,,,False
+category,156-169,11,1,8,2,id,1,1,1,cat_project (L1101),,billable int(1) (L162) | disable_view int(1) (L163) | is_defect int(1) (L164) | is_testing int(1) (L165) | is_developing int(1) (L166),False
+customer,171-183,10,2,8,0,"id, project_id",2,2,2,customer_user (L1017) | customer_project (L1025),function_id (L179),is_disable int(1) (L174) | is_req_acceptable int(1) (L175) | can_see_tech_comment int(1) (L176) | pre_approve_req int(1) (L177) | can_see_discussion int(1) (L178) | can_see_other_reqs int(1) (L180) | can_open_otherowner_reqs int(1) (L181),False
+resource,185-195,8,2,6,0,"id, project_id",2,1,1,resource_customer (L1019),,can_self_alloc int(1) (L188) | can_see_repository int(1) (L189) | can_see_invoice int(1) (L190) | can_see_customer int(1) (L192),False
+leader,197-201,2,2,0,0,"id, project_id",2,1,1,leader_resource (L1021),,,False
+project_status,209-215,4,1,0,3,id,1,0,0,,,,False
+requeriment_status,217-225,6,1,2,3,id,1,0,0,,accept_project_id (L222) | parent_id (L223),,False
+task_status,227-233,4,1,0,3,id,1,0,0,,,,False
+project,235-250,13,3,4,6,id,1,4,4,project_parent_project (L1027) | project_status_project (L1029) | proj_company (L1031) | project_parent (L1037),,can_alloc varchar(1) (L239) | allow_billable int(1) (L246),False
+requeriment,252-264,10,5,5,0,id,1,5,5,req_parent (L1033) | req_cat (L1035) | req_project (L1039) | req_status_req (L1041) | req_user (L1043),,priority int(1) (L259) | is_acceptance int(1) (L260),False
+task,266-277,9,3,2,4,id,1,5,5,task_parent (L1055) | task_proj (L1057) | task_req (L1059) | task_cat (L1061) | task_task (L1063),created_by (L274),is_parent_task int(1) (L273) | is_unpredictable int(1) (L275),False
+resource_task,279-293,12,6,5,1,"task_id, resource_id, project_id",3,4,4,task_res_task (L1065) | res_res_task (L1067) | res_task_status_task (L1069) | approver_res_task_fk (L1071),,is_acceptance_task int(1) (L288) | billable int(1) (L289) | approved int(1) (L291),False
+planning,296-305,7,2,4,1,id,1,0,0,,,visible varchar(1) (L303),False
+requeriment_history,307-315,6,3,1,2,"requeriment_id, requeriment_status_id, creation_date",3,3,3,req_hist_req (L1045) | req_hist_status (L1047) | req_hist_user (L1049),,,False
+project_history,317-322,3,3,0,0,"project_id, project_status_id, creation_date",3,2,2,prj_hist_prj (L1051) | prj_hist_status (L1053),,,False
+task_history,324-338,12,7,3,2,"task_id, resource_id, project_id, task_status_id, creation_date",5,3,3,task_hist_res_task (L1073) | task_hist_status_task (L1075) | task_hist_user (L1077),,,False
+resource_task_alloc,340-347,5,5,0,0,"task_id, resource_id, project_id, sequence",4,1,1,alloc_res_task (L1079),,,False
+resource_task_alloc_plann,349-356,5,5,0,0,"task_id, resource_id, project_id, sequence",4,1,1,alloc_plan_res_task (L1081),,,False
+plan_relation,614-621,5,5,0,0,"planning_id, plan_related_id",2,1,1,plan_plan_relation (L1141),plan_related_id (L616),,False
+resource_capacity,742-751,7,6,1,0,"resource_id, project_id, cap_year, cap_month, cap_day",5,1,1,res_cap_resource (L1151),,,True
