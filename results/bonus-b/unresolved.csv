@@ -1,0 +1,42 @@
+﻿path,line,reason,evidence
+code/plandora/reference/r348/docs/plandora_export.xml,1051,"SQL-like XML/JSP text, reachability unresolved",update tool_user set password='QL0AFWMIX8NRZTI/oT9cXsvbvu8=' where username='root';
+code/plandora/reference/r348/docs/plandora_export.xml,1451,"SQL-like XML/JSP text, reachability unresolved","insert into planning (id, description, creation_date, final_date, iteration, rich_text_desc) values('190', null, '2012-01-06', null, null, null);"
+code/plandora/reference/r348/docs/plandora_export.xml,1782,"SQL-like XML/JSP text, reachability unresolved","insert into area (id,name,description) values ('1','AdministraciÃ³n','AdministraciÃ³n');"
+code/plandora/reference/r348/docs/plandora_export.xml,1783,"SQL-like XML/JSP text, reachability unresolved","insert into area (id,name,description) values ('2','Calidad e innovaciÃ³n','Calidad e innovaciÃ³n');"
+code/plandora/reference/r348/docs/plandora_export.xml,1784,"SQL-like XML/JSP text, reachability unresolved","insert into area (id,name,description) values ('3','Comunicaciones','Comunicaciones');"
+code/plandora/reference/r348/docs/plandora_export.xml,1785,"SQL-like XML/JSP text, reachability unresolved","insert into area (id,name,description) values ('4','Desarrollo de aplicaciones','Desarrollo de aplicaciones');"
+code/plandora/reference/r348/docs/plandora_export.xml,1786,"SQL-like XML/JSP text, reachability unresolved","insert into area (id,name,description) values ('5','ExplotaciÃ³n y Sop.Tecnico','ExplotaciÃ³n y Sop.Tecnico');"
+code/plandora/reference/r348/docs/plandora_export.xml,1787,"SQL-like XML/JSP text, reachability unresolved","insert into area (id,name,description) values ('6','Gerencia','Gerencia');"
+code/plandora/reference/r348/docs/plandora_export.xml,1788,"SQL-like XML/JSP text, reachability unresolved","insert into area (id,name,description) values ('7','Relaciones con usuarios','Relaciones con usuarios');"
+code/plandora/reference/r348/docs/plandora_export.xml,1789,"SQL-like XML/JSP text, reachability unresolved","insert into area (id,name,description) values ('8','Sistemas','Sistemas');</body>"
+code/plandora/reference/r348/docs/plandora_export.xml,2273,"SQL-like XML/JSP text, reachability unresolved",Update tool_user set password = '' where username='root'
+code/plandora/reference/r348/docs/plandora_export.xml,3690,"SQL-like XML/JSP text, reachability unresolved",mysql&gt; select * from project;
+code/plandora/reference/r348/docs/plandora_export.xml,5351,"SQL-like XML/JSP text, reachability unresolved",select * from tool_user where username='root'
+code/plandora/reference/r348/docs/plandora_export.xml,5382,"SQL-like XML/JSP text, reachability unresolved",update tool_user set password='QO+/vQAVYwhf77+9UWUy77+977+977+9XF7vv73bvu+/vQ==' where username='root';
+code/plandora/reference/r348/docs/plandora_export.xml,12297,"SQL-like XML/JSP text, reachability unresolved","mysql&gt; update project set project_status_id=replace(project_status_id,'3','1') where name = &quot;test alfano&quot;;"
+code/plandora/reference/r348/docs/plandora_export.xml,12309,"SQL-like XML/JSP text, reachability unresolved","select id, project_status_id from project;"
+code/plandora/reference/r348/docs/plandora_export.xml,12311,"SQL-like XML/JSP text, reachability unresolved","select id, name, state_machine_order from project_status;"
+code/plandora/reference/r348/docs/plandora_export.xml,12319,"SQL-like XML/JSP text, reachability unresolved","<details>mysql&gt; select id, project_status_id from project;"
+code/plandora/reference/r348/docs/plandora_export.xml,12349,"SQL-like XML/JSP text, reachability unresolved","mysql&gt; select id, name, state_machine_order from project_status;"
+code/plandora/reference/r348/docs/plandora_export.xml,12371,"SQL-like XML/JSP text, reachability unresolved",update project set project_status_id=1 where id=0;
+code/plandora/reference/r348/java/com/pandora/bus/alert/FileToTableNotification.java,148,Manual location without linked reconstruction,"db.executeQuery(statement, dquery);"
+code/plandora/reference/r348/java/com/pandora/bus/alert/FileToTableNotification.java,97,Manual location without linked reconstruction,"db.executeQuery(dbconnection + ""delete from "" + table);"
+code/plandora/reference/r348/java/com/pandora/bus/alert/NotificationBUS.java,78,Manual location without linked reconstruction,notifResponse = dbBus.executeQuery(sql);
+code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,243,Manual location without linked reconstruction,"db.executeQuery(sqls, params);"
+code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,325,Manual location without linked reconstruction,"db.executeQuery(sqls, params);"
+code/plandora/reference/r348/java/com/pandora/bus/repository/WrapperDBRepository.java,454,Manual location without linked reconstruction,"db.executeQuery(sqls, params);"
+code/plandora/reference/r348/java/com/pandora/gui/struts/action/DbAction.java,75,Manual location without linked reconstruction,del.executeQuery(queryList[i]);
+code/plandora/reference/r348/java/com/pandora/bus/alert/NotificationBUS.java,70,Manual location without linked reconstruction,"final DBQueryResult r = dbBus.performQuery(sql, null, null);"
+code/plandora/reference/r348/java/com/pandora/bus/alert/ReplicateTableNotification.java,56,Manual location without linked reconstruction,Vector<Vector<Object>> sourceData = dbQuery.performQuery(sql);
+code/plandora/reference/r348/java/com/pandora/bus/alert/ReplicateTableNotification.java,164,Manual location without linked reconstruction,"Vector<Vector<Object>> sourceData = dbQuery.performQuery(""select count(*) from "" + destTable + "" where "" + pkStr);"
+code/plandora/reference/r348/java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java,171,Manual location without linked reconstruction,"Vector<Vector<Object>> dbAllocList = qdel.performQuery(sqlData.toString(), types, params);"
+code/plandora/reference/r348/java/com/pandora/bus/ReportBUS.java,271,Manual location without linked reconstruction,"DBQueryResult resp = dbBus.performQuery(sql, sqlTypes, values);"
+code/plandora/reference/r348/java/com/pandora/bus/artifact/ArtifactTemplateBUS.java,203,Manual location without linked reconstruction,Vector<Vector<Object>> list = db.performQuery(sql);
+code/plandora/reference/r348/java/com/pandora/gui/taglib/form/Forms.java,181,Manual location without linked reconstruction,Vector<Vector<Object>> metaFields = query.getMetaData(table);
+code/plandora/reference/r348/java/com/pandora/gui/struts/form/MetaFieldForm.java,279,Manual location without linked reconstruction,"dbExec.performQuery(this.domain, ""-1"");"
+code/plandora/reference/r348/java/com/pandora/gui/struts/action/DbAction.java,65,Manual location without linked reconstruction,list = del.performQuery(sql);
+code/plandora/reference/r348/java/com/pandora/MetaFieldTO.java,388,Manual location without linked reconstruction,this.domainCache = query.performQuery(this.getDomain());
+code/plandora/reference/r348/java/com/pandora/helper/HtmlUtil.java,362,Manual location without linked reconstruction,Vector<Vector<Object>> queryList = dbdel.performQuery(sql);
+code/plandora/reference/r348/ProjectRequirement.jasper,,Compiled Jasper without same-path JRXML; binary content not inventoried,
+code/plandora/reference/r348/ReqsReport.jasper,,Compiled Jasper without same-path JRXML; binary content not inventoried,
+code/plandora/reference/r348/taskOfPeriod.jasper,,Compiled Jasper without same-path JRXML; binary content not inventoried,

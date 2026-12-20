@@ -1,0 +1,15 @@
+# J1 — Contrôles complémentaires
+
+Plandora est une application Web de gestion de projets, de demandes, de tâches et d’affectations. Le point d’entrée Struts est configuré dans `code/plandora/reference/r348/web.xml:13`. La connexion JDBC est construite dans `java/com/pandora/dao/DataAccess.java:72-82`, sous la même racine. Le dépôt fournit deux DDL, MySQL et HSQL, ainsi que des modèles JRXML et des Jasper compilés. [Présentation officielle](https://sourceforge.net/projects/plandora/)
+
+[Comptage reproductible](application-size.json) sur les chemins locaux de SVN r348. Les 760 fichiers Java du dossier `java/` représentent 134 282 lignes physiques, blancs et commentaires inclus. Le comptage sépare 106 JSP sous `web/`, 59 JAR sous `lib/` et 24 Jasper compilés contre 22 JRXML dans la référence. L’auteur de chaque fichier Java et l’origine générée éventuelle sont indéterminés par cette méthode. Ce nombre mesure le code source livré sous `java/`, avec ses sous-paquets.
+
+Le contrôle existant J1 passe 1 348 assertions documentaires. Les colonnes et PK des 24 tables, 39 FK internes, 30 FK de frontière et les correspondances des trois pages draw.io concordent avec la référence et les registres J1. Le schéma J1 donne les tuples dans l’ordre et distingue la nullabilité explicite. Pour les FK internes vers une clé candidate, une source entièrement obligatoire implique une cible, une source nullable permet zéro ou une cible. Le maximum inverse vaut un si le tuple source contient une clé candidate. Son minimum reste zéro. La FK de frontière `cus_func_customer` vers `customer.id` seul reste l’exception de clé cible (DDL :1153). Les PK partagées étayent une inclusion et laissent totalité et disjonction indéterminées.
+
+## Expérience de redécouverte
+
+Les éléments lus par la règle de prédiction sont les colonnes, leurs types, les PK et les égalités observées dans les SQL du code et les variantes J2. Les FK déclarées n’interviennent qu’après génération, pour évaluer les prédictions. L’unité est le lien orienté entre deux listes ordonnées de colonnes à l’intérieur des 24 tables. Une prédiction exige l’égalité avec la totalité d’une PK cible, la compatibilité des types et un regroupement des égalités dans le même contexte de requête. Les requêtes contenant OR et les auto-relations sont écartées par cette règle prudente. Les égalités ambiguës et les fragments dynamiques limitent la couverture.
+
+Le [registre](fk-rediscovery.csv) trouve 24 vrais positifs, 16 prédictions hors vérité DDL et 15 FK internes non retrouvées. La précision est **24/40 = 60,00 %** et le rappel **24/39 = 61,54 %**. Le calcul retourne une valeur indéfinie lorsque le dénominateur est nul. L’expérience mesure la redécouverte du DDL dans le périmètre historique. Elle ne mesure pas la validité métier de toutes les relations.
+
+I1 apparaît parmi les prédictions hors DDL via `PlanningRelationDAO.java:41-46`. I2 conserve son appui dans le mapping `TaskDAO.java:1011` et dans `UserDAO.java:92-98`, au-delà de cette règle d’égalité. H1–H3 restent au registre d’hypothèses. Les trois schémas de base et le registre d’inférences restent dans les livrables J1.

@@ -1,0 +1,9 @@
+{
+  "java_source_files": 760,
+  "java_physical_lines": 134282,
+  "web_jsp_files": 106,
+  "bundled_library_jars": 59,
+  "jasper_templates": 22,
+  "compiled_jasper": 24,
+  "scope": "Physical Java lines under java, including blank/comment lines and any vendored source under java. Binary libraries and compiled reports counted separately. No inferred generated Java exclusion."
+}

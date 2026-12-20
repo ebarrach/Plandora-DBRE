@@ -1,0 +1,12 @@
+﻿old_revision,new_revision,kind,object,old,new,old_anchor,new_anchor
+120,250,column,company.address,,"{""type"": ""varchar(255)"", ""null_declaration"": ""NULL"", ""default_explicit"": null}",,mysql.sql:105
+120,250,column,company.city,,"{""type"": ""varchar(255)"", ""null_declaration"": ""NULL"", ""default_explicit"": null}",,mysql.sql:106
+120,250,column,company.company_number,,"{""type"": ""varchar(255)"", ""null_declaration"": ""NULL"", ""default_explicit"": null}",,mysql.sql:104
+120,250,column,company.country,,"{""type"": ""varchar(100)"", ""null_declaration"": ""NULL"", ""default_explicit"": null}",,mysql.sql:108
+120,250,column,company.state_province,,"{""type"": ""varchar(50)"", ""null_declaration"": ""NULL"", ""default_explicit"": null}",,mysql.sql:107
+120,250,column,project.budget,,"{""type"": ""bigint(20)"", ""null_declaration"": ""NOT NULL"", ""default_explicit"": null}",,mysql.sql:248
+120,250,table,resource_task_alloc_plann,absent,present,,mysql.sql:347
+120,250,foreign key,"('resource_task_alloc_plann', ('task_id', 'resource_id', 'project_id'), 'resource_task', ('task_id', 'resource_id', 'project_id'))",,"[""alloc_plan_res_task"", null]",,mysql.sql:1072
+250,348,column,resource_task.approved,,"{""type"": ""int(1)"", ""null_declaration"": ""NULL"", ""default_explicit"": null}",,mysql.sql:291
+250,348,column,resource_task.approver_id,,"{""type"": ""varchar (10)"", ""null_declaration"": ""NULL"", ""default_explicit"": null}",,mysql.sql:290
+250,348,foreign key,"('resource_task', ('approver_id',), 'tool_user', ('id',))",,"[""approver_res_task_fk"", null]",,mysql.sql:1071

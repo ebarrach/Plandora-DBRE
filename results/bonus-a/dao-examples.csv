@@ -1,0 +1,752 @@
+﻿revision,path,line,method,excerpt
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,324,getPendindCosts,"pstmt = c.prepareStatement(""select e.id, c.project_id, e.user_id, u.name, u.username, p.name as PROJECT_NAME, "" +
+									      ""a.description, a.creation_date, a.final_date, a.iteration, a.rich_text_desc,"" +
+									      ""c.id as COST_ID, c.name as COST_NAME, c.project_id, c.category_id, c.account_code, c.expense_id "" +
+									   ""from expense e, tool_user u, project p, planning a, cost c, cost_installment ci, cost_status cs "" +
+									   ""where e.user_id = u.id and c.project_id = p.id and a.id = e.id "" +
+									      ""and c.expense_id = e.id and ci.cost_id = c.id and cs.id = ci.cost_status_id "" +
+									      ""and cs.state_machine_order = ? "" +
+									      ""and c.project_id in (select project_id from leader where id=?) order by c.project_id, e.user_id"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,363,insertInstallments,"pstmt = c.prepareStatement(""insert into cost_installment (cost_id, installment_num, "" +
+			    							   ""due_date, cost_status_id, value, approver) "" +
+			    							   ""values (?,?,?,?,?,?)"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,414,insertCostHistory,"pstmt = c.prepareStatement(""insert into cost_history (cost_id, installment_num, "" +
+		    							   ""creation_date, name, project_id, category_id, account_code, "" +
+		    							   ""expense_id, due_date, cost_status_id, value, user_id) "" +
+		    							   ""values (?,?,?,?,?,?,?,?,?,?,?,?)"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,457,getObject,"pstmt = c.prepareStatement(""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+					   					""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id "" +
+					   					""from cost c, planning p "" +
+	                   					""where c.id = p.id and c.id = ?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,524,removeByExpense,"pstmt = c.prepareStatement(""delete from plan_relation "" +
+										""where plan_related_id in (select id from cost where expense_id=?) "" +
+										""or planning_id in (select id from cost where expense_id=?)"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,584,getListByExpenseId,"pstmt = c.prepareStatement(""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    						   ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id, "" +
+		    						   ""cg.name as CATEGORY_NAME "" +
+		    						   ""from cost c, planning p, category cg "" +
+		    						   ""where c.category_id = cg.id and c.id = p.id and c.expense_id = ? order by c.id"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,612,getListByAccountCode,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+								         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+								       ""from (select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+									                ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id,"" +
+									                ""min(i.due_date) as first, max(i.due_date) as last "" +
+									          ""from cost c, planning p, cost_installment i "" +
+									          ""where c.id = p.id and i.cost_id = c.id and c.account_code = ? "" +
+									   ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+									         ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+									   "") as sub "" + (iniDate!=null?""where sub.first >= ? and sub.last <= ?"":"""") +
+									   "" order by sub.expense_id, sub.id"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,649,getListByMetaFieldValue,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+		    					         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+		    					         ""from ("" +
+		    					             ""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    					                ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id, "" +
+		    					                ""min(i.due_date) as first, max(i.due_date) as last "" +
+		    					             ""from planning p, cost_installment i, cost c, additional_field af "" +
+		    					             ""where c.id = p.id and i.cost_id = c.id "" +
+		    					               ""and af.planning_id = c.id and af.meta_field_id = ? and af.value=? "" +
+		    					             ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    					               ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+		    						   "") as sub "" + (iniDate!=null?""where sub.first >= ? and sub.last <= ?"":"""") + 
+		    						   "" order by sub.expense_id, sub.id"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,689,getListByProject,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+		    					         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, "" +
+		    					         ""sub.expense_id, cg.name as CATEGORY_NAME, pro.name as PROJECT_NAME "" + 
+		    					         ""from (select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+		    						     ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id,"" +
+		    						     ""min(i.due_date) as first, max(i.due_date) as last "" +
+					                   ""from cost c, planning p, cost_installment i "" +
+					                   ""where c.id = p.id and i.cost_id = c.id and c.project_id = ? "" +
+					                   ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    						         ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+		    						   "") as sub, category cg, project pro "" +
+		    						   ""where sub.category_id = cg.id and pro.id = sub.project_id "" + 
+		    						   (iniDate!=null?""and sub.first >= ? and sub.last <= ?"":"""") + 
+		    						   "" order by sub.expense_id, sub.id"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,735,getListByCategory,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+								         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+								         ""from (select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+									     ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id,"" +
+									     ""min(i.due_date) as first, max(i.due_date) as last "" +
+					                  ""from cost c, planning p, cost_installment i "" +
+					                  ""where c.id = p.id and i.cost_id = c.id and c.category_id = ? and c.project_id=? "" +
+					                  ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+									         ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+									  "") as sub "" + (iniDate!=null?""where sub.first >= ? and sub.last <= ?"":"""") +
+									  "" order by sub.expense_id, sub.id"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,773,getAccountCodesByLeader,"pstmt = c.prepareStatement(""select distinct account_code "" +
+		    						   ""from cost where account_code is not null and project_id in "" +
+		    						   ""(select project_id from resource where id=?)"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java,795,getInstallmentList,"pstmt = c.prepareStatement(""select i.cost_id, i.installment_num, i.due_date, i.cost_status_id, i.value, "" +
+		    							   ""cs.name as STATUS_NAME, cs.state_machine_order, i.approver, t.username "" +
+		    						   ""from cost_status cs, cost_installment i left outer join tool_user t on (t.id = i.approver) "" +
+		    						   ""where i.cost_status_id = cs.id "" +
+		    						   ""and i.cost_id = ? order by i.due_date"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/DataAccess.java,307,getNewId,"pstmt = c.prepareStatement(""update p_sequence set id="" + currentValue);"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/InvoiceDAO.java,49,insert,"pstmt = c.prepareStatement(""insert into invoice (id, name, project_id, "" +
+		    							""category_id, due_date, invoice_status_id, "" +
+		    							""invoice_date, invoice_number, purchase_order, contact) "" +
+										""values (?,?,?,?,?,?,?,?,?,?)"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/InvoiceDAO.java,92,update,"pstmt = c.prepareStatement(""update invoice set name=?, project_id=?, "" +
+									""category_id=?, due_date=?, invoice_status_id=?, "" +
+									""invoice_date=?, invoice_number=?, purchase_order=?, contact=? "" +
+		    						""where id=?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/InvoiceDAO.java,158,getObject,"pstmt = c.prepareStatement(""select i.id, i.name, i.project_id, i.category_id, i.due_date, i.invoice_status_id, "" +
+											""i.invoice_date, i.invoice_number, i.purchase_order, i.contact, p.description, "" +
+											""p.creation_date, p.final_date, pr.name as PROJECT_NAME, isn.name as INVOICE_STATUS, "" +
+											""c.name as CATEGORY_NAME "" +
+									   ""from invoice i, planning p, project pr, invoice_status isn, category c "" +
+									   ""where i.id = p.id and i.project_id = pr.id "" +
+									     ""and i.invoice_status_id = isn.id and i.category_id = c.id "" +
+									     ""and i.id = ?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/InvoiceDAO.java,290,getInvoiceList,"pstmt = c.prepareStatement(""select i.id, i.name, i.project_id, i.category_id, i.due_date, i.invoice_status_id, "" +
+									""i.invoice_date, i.invoice_number, i.purchase_order, i.contact, p.description, "" +
+									""p.creation_date, p.final_date, pr.name as PROJECT_NAME, isn.name as INVOICE_STATUS, "" +
+									""c.name as CATEGORY_NAME, isn.state_machine_order "" +
+									""from invoice i, planning p, project pr, invoice_status isn, category c "" +
+									""where i.id = p.id and i.project_id = pr.id "" +
+									""and i.invoice_status_id = isn.id and i.category_id = c.id "" +
+			     					""and i.project_id = ?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/PlanningRelationDAO.java,41,getRelationList,"pstmt = c.prepareStatement(""select p.id, p.description, p.creation_date, p.final_date, "" +
+							""pr.planning_id, pr.plan_type, pr.plan_related_type, pr.relation_type "" +
+							""from planning p , plan_relation pr "" +
+							""where pr.plan_related_id = p.id and pr.planning_id=?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/PlanningRelationDAO.java,61,getRelationList,"pstmt = c.prepareStatement(""select p.id, p.description, p.creation_date, p.final_date, "" +
+					""pr.planning_id, pr.plan_type, pr.plan_related_type, pr.relation_type "" +
+					""from planning p , plan_relation pr "" +
+					""where pr.planning_id = p.id and pr.plan_related_id=?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,127,getList,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.allow_billable, "" +
+	   				   				 ""p.project_status_id, p.parent_id, p.can_alloc, p.estimated_closure_date, "" +
+	   				   				 ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass "" +
+	   				   				 ""from project p, planning a "" +
+	   				   				 ""WHERE p.id = a.id and a.final_date is null "" + 
+									 ""AND p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""'"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,158,getProjectAllocation,"//select a user from database
+			pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+									   ""p.project_status_id, p.parent_id, pp.name as PARENT_PROJECT_NAME, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+									   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+									   ""r.can_self_alloc, r.can_see_repository, r.can_see_invoice, p.allow_billable, ps.state_machine_order, "" +
+									   ""(select distinct id from customer where id=c.id and project_id = c.project_id) as IS_CUSTOMER, "" +
+									   ""(select distinct id from resource  where id=c.id and project_id = c.project_id) as IS_RESOURCE, "" +
+									   ""(select distinct id from leader where id=c.id and project_id = c.project_id) as IS_LEADER "" +
+									   ""from planning a, project_status ps, project p LEFT OUTER JOIN project pp on pp.id = p.parent_id, "" +
+									   ""customer c LEFT OUTER JOIN resource r on r.id = c.id and r.project_id = c.project_id "" +
+									   ""WHERE p.id = a.id "" +
+									     ""and p.id = c.project_id "" +
+									     ""and ps.id = p.project_status_id "" +
+									     ""and (c.is_disable is null OR c.is_disable = 0) "" +
+									     ""and c.id = ? and a.final_date is null "" + projFilter +
+									     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' order by p.name"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,228,getProjectRoot,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+									     ""p.project_status_id, p.parent_id, ps.name as PROJECT_STATUS_NAME, "" +
+									     ""p.can_alloc, pp.name as PARENT_PROJECT_NAME, p.allow_billable, ps.state_machine_order, "" +
+									     ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass "" +
+									   ""from planning a, project_status ps, project p LEFT OUTER JOIN project pp on pp.id = p.parent_id "" +
+									   ""where p.id = a.id "" +
+									     ""and ps.id = p.project_status_id "");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,269,getProjectListByParent,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+									   ""p.project_status_id, p.parent_id, p.can_alloc, p.allow_billable, "" +
+									   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass "" +
+									   ""from project p, planning a "" + 
+									   ""where p.id = a.id and p.parent_id=?"" + finishWhere);"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,305,getProjectListForManagement,"pstmt = c.prepareStatement(""select distinct p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+			        				   ""p.project_status_id, p.parent_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+			        				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+			        				   ""p.allow_billable, ps.state_machine_order "" +
+			        				   ""from project p, planning a, project_status ps, leader e "" +
+					   				   ""where p.id = a.id "" +
+								   		 ""and ps.id = p.project_status_id "" +
+								   		 userWhere + hideClosedWhere +
+					   				     ""and (p.can_alloc is null or p.can_alloc='1') "" +
+					   				     ""and p.id = e.project_id "" +
+					   				     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' "" +
+					   				   ""order by p.name"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,346,getProjectListForWork,"pstmt = c.prepareStatement(""select distinct p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+			        				   ""p.project_status_id, p.parent_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+			        				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+			        				   ""p.allow_billable, ps.state_machine_order "" +
+			        				   ""from project p, planning a, project_status ps, resource r, customer cu "" +
+					   				   ""where p.id = a.id "" +
+								   		 ""and ps.id = p.project_status_id "" +
+					   				     ""and r.id = ? and p.id = r.project_id and cu.id = r.id "" +
+					   				     ""and (cu.is_disable is null or cu.is_disable=0) "" +
+					   				     ""and p.id = cu.project_id and a.final_date is null "" + allocWhere +
+					   				     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' "" +
+					   				     ""order by p.name"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,410,getProjectById,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+					   				   ""p.PROJECT_STATUS_ID, p.PARENT_ID, ps.NAME as PROJECT_STATUS_NAME, p.can_alloc, "" +
+					   				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+					   				   ""p.allow_billable, ps.state_machine_order "" +
+					   				   ""from project p, project_status ps, planning a "" +
+					   					""where p.id = a.id "" +
+					   					  ""and ps.id = p.project_status_id "" +
+					   					  ""and p.id=?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,506,insert,"//insert data of project
+			pstmt = c.prepareStatement(""insert into project (id, name, parent_id, project_status_id, can_alloc, "" +
+									   ""repository_url, repository_class, repository_user, repository_pass, "" +
+									   ""estimated_closure_date, allow_billable) "" +
+									   ""values (?,?,?,?,?,?,?,?,?,?,?)"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,578,update,"pstmt = c.prepareStatement(""update project set name=?, parent_id=?, project_status_id=?, can_alloc=?, "" +
+									   ""repository_url=?, repository_class=?, repository_user=?, repository_pass=?, "" +
+									   ""estimated_closure_date=?, allow_billable=? "" +
+									   ""where id=?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java,663,getProjectByName,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+					   				      ""p.project_status_id, p.parent_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+					   				      ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+					   				      ""p.allow_billable, ps.state_machine_order "" +
+					   				   ""from project p, project_status ps, planning a "" +
+					   				   ""where p.id = a.id "" +
+					   					  ""and ps.id = p.project_status_id "" +
+					   					  ""and p.name = ?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/TaskDAO.java,265,getTaskListByProject,"String sql = ""select t.id, t.name, t.project_id, t.requeriment_id, "" +
+			   				""t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+			   				""p.creation_date, p.final_date, p.iteration, pr.name as project_name, t.is_unpredictable "" +
+			   			""from task t, planning p, project pr "" +
+			   			""where t.id = p.id and t.project_id = pr.id "" +
+			   			  ""and t.project_id=? "";
+sql = sql + ""and (p.final_date is null or p.final_date > ?) "";
+sql = sql + ""order by p.creation_date"";"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/TaskDAO.java,328,getTaskListByRequirement,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, "" +
+									   ""t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, c.name as CATEGORY_NAME, cnt.instance_id, t.is_unpredictable "" +
+									   ""from planning p, category c, task t LEFT OUTER JOIN "" +
+									   ""(select instance_id, related_task_id  from custom_node_template) as cnt on cnt.related_task_id = t.id "" +
+									   ""where t.id = p.id and t.project_id=? "" +
+									   ""and t.category_id = c.id "" + closeConstraint + reqConstraint +
+									   ""order by t.task_id, t.is_parent_task"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/TaskDAO.java,370,getAvailableParentTaskList,"String sql = ""select t.id, t.name, t.requeriment_id, t.project_id, "" +
+					     ""t.task_id, t.category_id, t.is_parent_task, t.created_by, p.description, "" +
+					     ""p.creation_date, p.final_date, p.iteration, t.is_unpredictable "" +
+					     ""from task t, planning p "" +
+					     ""WHERE t.id = p.id "" +
+					     ""and p.FINAL_DATE is null "" +
+					     ""and t.is_parent_task=1 and t.project_id=? "";
+sql+= ""AND (t.requeriment_id=? OR t.requeriment_id is null)"";"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/TaskDAO.java,414,getObject,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, t.category_id, "" +
+									   ""c.billable as CATEGORY_BILLABLE, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, cnt.instance_id, t.is_unpredictable "" +
+									   ""from planning p, category c, task t LEFT OUTER JOIN "" +
+									   ""(select instance_id, related_task_id from custom_node_template) as cnt on cnt.related_task_id = t.id "" +
+									   ""WHERE t.id = p.id and t.category_id = c.id "" +
+									   ""AND t.id=?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/TaskDAO.java,503,getSubTasksList,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, "" +
+									   ""t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, t.is_unpredictable "" +
+									   ""from task t, planning p "" +
+									   ""WHERE t.id = p.id "" +
+									   ""AND t.task_id=?"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/TaskDAO.java,564,insert,"//insert data of task
+			pstmt = c.prepareStatement(""insert into task (id, name, project_id, requeriment_id, category_id, "" +
+									   ""task_id, is_parent_task, created_by, is_unpredictable) "" +
+									   ""values (?,?,?,?,?,?,?,?,?)"");"
+120,code/experiments/bonus-a/r120/java/com/pandora/dao/TaskDAO.java,640,update,"//update data of task
+			pstmt = c.prepareStatement(""update task set name=?, project_id=?, "" +
+							   		   ""requeriment_id=?, category_id=?, task_id=?, is_parent_task=?, is_unpredictable=? "" +
+							   		   ""where id=?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,324,getPendindCosts,"pstmt = c.prepareStatement(""select e.id, c.project_id, e.user_id, u.name, u.username, p.name as PROJECT_NAME, "" +
+									      ""a.description, a.creation_date, a.final_date, a.iteration, a.rich_text_desc,"" +
+									      ""c.id as COST_ID, c.name as COST_NAME, c.project_id, c.category_id, c.account_code, c.expense_id "" +
+									   ""from expense e, tool_user u, project p, planning a, cost c, cost_installment ci, cost_status cs "" +
+									   ""where e.user_id = u.id and c.project_id = p.id and a.id = e.id "" +
+									      ""and c.expense_id = e.id and ci.cost_id = c.id and cs.id = ci.cost_status_id "" +
+									      ""and cs.state_machine_order = ? "" +
+									      ""and c.project_id in (select project_id from leader where id=?) order by c.project_id, e.user_id"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,363,insertInstallments,"pstmt = c.prepareStatement(""insert into cost_installment (cost_id, installment_num, "" +
+			    							   ""due_date, cost_status_id, value, approver) "" +
+			    							   ""values (?,?,?,?,?,?)"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,414,insertCostHistory,"pstmt = c.prepareStatement(""insert into cost_history (cost_id, installment_num, "" +
+		    							   ""creation_date, name, project_id, category_id, account_code, "" +
+		    							   ""expense_id, due_date, cost_status_id, value, user_id) "" +
+		    							   ""values (?,?,?,?,?,?,?,?,?,?,?,?)"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,457,getObject,"pstmt = c.prepareStatement(""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+					   					""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id "" +
+					   					""from cost c, planning p "" +
+	                   					""where c.id = p.id and c.id = ?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,524,removeByExpense,"pstmt = c.prepareStatement(""delete from plan_relation "" +
+										""where plan_related_id in (select id from cost where expense_id=?) "" +
+										""or planning_id in (select id from cost where expense_id=?)"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,584,getListByExpenseId,"pstmt = c.prepareStatement(""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    						   ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id, "" +
+		    						   ""cg.name as CATEGORY_NAME "" +
+		    						   ""from cost c, planning p, category cg "" +
+		    						   ""where c.category_id = cg.id and c.id = p.id and c.expense_id = ? order by c.id"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,612,getListByAccountCode,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+								         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+								       ""from (select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+									                ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id,"" +
+									                ""min(i.due_date) as first, max(i.due_date) as last "" +
+									          ""from cost c, planning p, cost_installment i "" +
+									          ""where c.id = p.id and i.cost_id = c.id and c.account_code = ? "" +
+									   ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+									         ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+									   "") as sub "" + (iniDate!=null?""where ((sub.first >= ? and sub.last <= ?) or (sub.first < ? and sub.last >= ?) or (sub.first < ? and sub.last >= ?))"":"""") +
+									   "" order by sub.expense_id, sub.id"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,653,getListByMetaFieldValue,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+		    					         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+		    					         ""from ("" +
+		    					             ""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    					                ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id, "" +
+		    					                ""min(i.due_date) as first, max(i.due_date) as last "" +
+		    					             ""from planning p, cost_installment i, cost c, additional_field af "" +
+		    					             ""where c.id = p.id and i.cost_id = c.id "" +
+		    					               ""and af.planning_id = c.id and af.meta_field_id = ? and af.value=? "" +
+		    					             ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    					               ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" + 
+		    						   "") as sub "" + (iniDate!=null?""where ((sub.first >= ? and sub.last <= ?) or (sub.first < ? and sub.last >= ?) or (sub.first < ? and sub.last >= ?))"":"""") +
+		    						   "" order by sub.expense_id, sub.id"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,698,getListByProject,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+		    					         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, "" +
+		    					         ""sub.expense_id, cg.name as CATEGORY_NAME, pro.name as PROJECT_NAME "" + 
+		    					         ""from (select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+		    						     ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id,"" +
+		    						     ""min(i.due_date) as first, max(i.due_date) as last "" +
+					                   ""from cost c, planning p, cost_installment i "" +
+					                   ""where c.id = p.id and i.cost_id = c.id and c.project_id = ? "" +
+					                   ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    						         ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+		    						   "") as sub, category cg, project pro "" +
+		    						   ""where sub.category_id = cg.id and pro.id = sub.project_id "" + 
+		    						   (iniDate!=null?""and ((sub.first >= ? and sub.last <= ?) or (sub.first < ? and sub.last >= ?) or (sub.first < ? and sub.last >= ?))"":"""") + 
+		    						   "" order by sub.expense_id, sub.id"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,748,getListByCategory,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+								         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+								         ""from (select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+									     ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id,"" +
+									     ""min(i.due_date) as first, max(i.due_date) as last "" +
+					                  ""from cost c, planning p, cost_installment i "" +
+					                  ""where c.id = p.id and i.cost_id = c.id and c.category_id = ? and c.project_id=? "" +
+					                  ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+									         ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+		    						  "") as sub "" + (iniDate!=null?""where ((sub.first >= ? and sub.last <= ?) or (sub.first < ? and sub.last >= ?) or (sub.first < ? and sub.last >= ?))"":"""") +									  
+									  "" order by sub.expense_id, sub.id"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,790,getAccountCodesByLeader,"pstmt = c.prepareStatement(""select distinct account_code "" +
+		    						   ""from cost where account_code is not null and project_id in "" +
+		    						   ""(select project_id from resource where id=?)"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java,812,getInstallmentList,"pstmt = c.prepareStatement(""select i.cost_id, i.installment_num, i.due_date, i.cost_status_id, i.value, "" +
+		    							   ""cs.name as STATUS_NAME, cs.state_machine_order, i.approver, t.username "" +
+		    						   ""from cost_status cs, cost_installment i left outer join tool_user t on (t.id = i.approver) "" +
+		    						   ""where i.cost_status_id = cs.id "" +
+		    						   ""and i.cost_id = ? order by i.due_date"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/DataAccess.java,326,getNewId,"pstmt = c.prepareStatement(""update p_sequence set id="" + currentValue);"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/InvoiceDAO.java,49,insert,"pstmt = c.prepareStatement(""insert into invoice (id, name, project_id, "" +
+		    							""category_id, due_date, invoice_status_id, "" +
+		    							""invoice_date, invoice_number, purchase_order, contact) "" +
+										""values (?,?,?,?,?,?,?,?,?,?)"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/InvoiceDAO.java,92,update,"pstmt = c.prepareStatement(""update invoice set name=?, project_id=?, "" +
+									""category_id=?, due_date=?, invoice_status_id=?, "" +
+									""invoice_date=?, invoice_number=?, purchase_order=?, contact=? "" +
+		    						""where id=?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/InvoiceDAO.java,158,getObject,"pstmt = c.prepareStatement(""select i.id, i.name, i.project_id, i.category_id, i.due_date, i.invoice_status_id, "" +
+											""i.invoice_date, i.invoice_number, i.purchase_order, i.contact, p.description, "" +
+											""p.creation_date, p.final_date, pr.name as PROJECT_NAME, isn.name as INVOICE_STATUS, "" +
+											""c.name as CATEGORY_NAME "" +
+									   ""from invoice i, planning p, project pr, invoice_status isn, category c "" +
+									   ""where i.id = p.id and i.project_id = pr.id "" +
+									     ""and i.invoice_status_id = isn.id and i.category_id = c.id "" +
+									     ""and i.id = ?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/InvoiceDAO.java,290,getInvoiceList,"pstmt = c.prepareStatement(""select i.id, i.name, i.project_id, i.category_id, i.due_date, i.invoice_status_id, "" +
+									""i.invoice_date, i.invoice_number, i.purchase_order, i.contact, p.description, "" +
+									""p.creation_date, p.final_date, pr.name as PROJECT_NAME, isn.name as INVOICE_STATUS, "" +
+									""c.name as CATEGORY_NAME, isn.state_machine_order "" +
+									""from invoice i, planning p, project pr, invoice_status isn, category c "" +
+									""where i.id = p.id and i.project_id = pr.id "" +
+									""and i.invoice_status_id = isn.id and i.category_id = c.id "" +
+			     					""and i.project_id = ?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/PlanningRelationDAO.java,41,getRelationList,"pstmt = c.prepareStatement(""select p.id, p.description, p.creation_date, p.final_date, "" +
+							""pr.planning_id, pr.plan_type, pr.plan_related_type, pr.relation_type "" +
+							""from planning p , plan_relation pr "" +
+							""where pr.plan_related_id = p.id and pr.planning_id=?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/PlanningRelationDAO.java,61,getRelationList,"pstmt = c.prepareStatement(""select p.id, p.description, p.creation_date, p.final_date, "" +
+					""pr.planning_id, pr.plan_type, pr.plan_related_type, pr.relation_type "" +
+					""from planning p , plan_relation pr "" +
+					""where pr.planning_id = p.id and pr.plan_related_id=?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,129,getList,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.allow_billable, "" +
+	   				   				 ""p.project_status_id, p.parent_id, p.can_alloc, p.estimated_closure_date, "" +
+	   				   				 ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, p.budget "" +
+	   				   				 ""from project p, planning a "" +
+	   				   				 ""WHERE p.id = a.id and a.final_date is null "" + 
+									 ""AND p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""'"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,160,getProjectAllocation,"//select a user from database
+			pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+									   ""p.project_status_id, p.parent_id, pp.name as PARENT_PROJECT_NAME, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+									   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+									   ""r.can_self_alloc, r.can_see_repository, r.can_see_invoice, p.allow_billable, ps.state_machine_order, "" +
+									   ""(select distinct id from customer where id=c.id and project_id = c.project_id) as IS_CUSTOMER, "" +
+									   ""(select distinct id from resource  where id=c.id and project_id = c.project_id) as IS_RESOURCE, "" +
+									   ""(select distinct id from leader where id=c.id and project_id = c.project_id) as IS_LEADER "" +
+									   ""from planning a, project_status ps, project p LEFT OUTER JOIN project pp on pp.id = p.parent_id, "" +
+									   ""customer c LEFT OUTER JOIN resource r on r.id = c.id and r.project_id = c.project_id "" +
+									   ""WHERE p.id = a.id "" +
+									     ""and p.id = c.project_id "" +
+									     ""and ps.id = p.project_status_id "" +
+									     ""and (c.is_disable is null OR c.is_disable = 0) "" +
+									     ""and c.id = ? and a.final_date is null "" + projFilter +
+									     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' order by p.name"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,228,getProjectRoot,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+									     ""p.project_status_id, p.parent_id, ps.name as PROJECT_STATUS_NAME, "" +
+									     ""p.can_alloc, pp.name as PARENT_PROJECT_NAME, p.allow_billable, ps.state_machine_order, "" +
+									     ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass "" +
+									   ""from planning a, project_status ps, project p LEFT OUTER JOIN project pp on pp.id = p.parent_id "" +
+									   ""where p.id = a.id "" +
+									     ""and ps.id = p.project_status_id "");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,269,getProjectListByParent,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+									   ""p.project_status_id, p.parent_id, p.can_alloc, p.allow_billable, "" +
+									   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, a.final_date "" +
+									   ""from project p, planning a "" + 
+									   ""where p.id = a.id and p.parent_id=?"" + finishWhere);"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,306,getProjectListForManagement,"pstmt = c.prepareStatement(""select distinct p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+			        				   ""p.project_status_id, p.parent_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+			        				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+			        				   ""p.allow_billable, ps.state_machine_order "" +
+			        				   ""from project p, planning a, project_status ps, leader e "" +
+					   				   ""where p.id = a.id and ps.id = p.project_status_id "" + userWhere + hideClosedWhere +
+					   				     ""and (p.can_alloc is null or p.can_alloc='1') and p.id = e.project_id "" +
+					   				     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' "" +
+					   				   ""order by p.name"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,348,getProjectListForWork,"pstmt = c.prepareStatement(""select distinct p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+			        				   ""p.project_status_id, p.parent_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+			        				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+			        				   ""p.allow_billable, ps.state_machine_order, a.final_date "" +
+			        				   ""from project p, planning a, project_status ps, resource r, customer cu "" +
+					   				   ""where p.id = a.id "" +
+								   		 ""and ps.id = p.project_status_id "" +
+					   				     ""and r.id = ? and p.id = r.project_id and cu.id = r.id "" +
+					   				     ""and (cu.is_disable is null or cu.is_disable=0) "" +
+					   				     ""and p.id = cu.project_id "" + nonCloseWhere + allocWhere +
+					   				     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' "" +
+					   				     ""order by p.name"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,413,getProjectById,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+					   				   ""p.PROJECT_STATUS_ID, p.PARENT_ID, ps.NAME as PROJECT_STATUS_NAME, p.can_alloc, "" +
+					   				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+					   				   ""p.allow_billable, ps.state_machine_order "" +
+					   				   ""from project p, project_status ps, planning a "" +
+					   					""where p.id = a.id "" +
+					   					  ""and ps.id = p.project_status_id "" +
+					   					  ""and p.id=?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,514,insert,"//insert data of project
+			pstmt = c.prepareStatement(""insert into project (id, name, parent_id, project_status_id, can_alloc, "" +
+									   ""repository_url, repository_class, repository_user, repository_pass, "" +
+									   ""estimated_closure_date, allow_billable, budget) "" +
+									   ""values (?,?,?,?,?,?,?,?,?,?,?,?)"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,593,update,"pstmt = c.prepareStatement(""update project set name=?, parent_id=?, project_status_id=?, can_alloc=?, "" +
+									   ""repository_url=?, repository_class=?, repository_user=?, repository_pass=?, "" +
+									   ""estimated_closure_date=?, allow_billable=?, budget=? "" +
+									   ""where id=?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java,703,getProjectByName,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+					   				      ""p.project_status_id, p.parent_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+					   				      ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+					   				      ""p.allow_billable, ps.state_machine_order, p.budget "" +
+					   				   ""from project p, project_status ps, planning a "" +
+					   				   ""where p.id = a.id "" +
+					   					  ""and ps.id = p.project_status_id "" +
+					   					  ""and p.name = ?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/TaskDAO.java,286,getTaskListByProject,"String sql = ""select distinct t.id, t.name, t.project_id, t.requeriment_id, t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+			   				     ""p.creation_date, p.final_date, p.iteration, pr.name as project_name, t.is_unpredictable, c.name as CATEGORY_NAME "" +
+			   			 ""from category c, planning p, project pr, task t left outer join ( "" +
+			   			    ""select min(COALESCE(sub.actualSlot, sub.estimSlot)) as firstslot, sub.task_id, sub.project_id, sub.resource_id from ( "" +
+			   			         ""select "" + DBUtil.addDate(dbname, ""rt.actual_date"", ""rta.sequence-1"") + "" as actualSlot, "" +
+			   			       			     DBUtil.addDate(dbname, ""rt.start_date"",  ""rta.sequence-1"") + "" as estimSlot, rt.task_id, rt.project_id, rt.resource_id "" +
+			   			         ""from resource_task rt, resource_task_alloc rta "" +
+			   			         ""where rt.resource_id = rta.resource_id and rt.project_id = rta.project_id and rt.task_id = rta.task_id "" +
+			   			           ""and rt.project_id in ("" + projectList + "") "" +
+			   			     "") as sub "";
+sql = sql + ""where (sub.actualSlot is not null and sub.actualSlot >= ? and sub.actualSlot <= ?) "" +
+	   			               ""or (sub.estimSlot is not null  and sub.estimSlot >= ? and sub.estimSlot <= ?) "";
+sql = sql + ""group by sub.task_id, sub.project_id, sub.resource_id "" +
+			   			 "") as sub2 on (sub2.task_id = t.id and sub2.task_id = t.id and sub2.project_id = t.project_id) "" +		    
+			   			 ""where t.id = p.id and t.project_id = pr.id and pr.id in ("" + projectList + "") and c.id = t.category_id "" +
+			   			 ""order by p.creation_date"";"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/TaskDAO.java,363,getTaskListByRequirement,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, "" +
+									   ""t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, c.name as CATEGORY_NAME, cnt.instance_id, t.is_unpredictable "" +
+									   ""from planning p, category c, task t LEFT OUTER JOIN "" +
+									   ""(select instance_id, related_task_id  from custom_node_template) as cnt on cnt.related_task_id = t.id "" +
+									   ""where t.id = p.id and t.project_id=? "" +
+									   ""and t.category_id = c.id "" + closeConstraint + reqConstraint +
+									   ""order by t.task_id, t.is_parent_task"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/TaskDAO.java,405,getAvailableParentTaskList,"String sql = ""select t.id, t.name, t.requeriment_id, t.project_id, "" +
+					     ""t.task_id, t.category_id, t.is_parent_task, t.created_by, p.description, "" +
+					     ""p.creation_date, p.final_date, p.iteration, t.is_unpredictable "" +
+					     ""from task t, planning p "" +
+					     ""WHERE t.id = p.id "" +
+					     ""and p.FINAL_DATE is null "" +
+					     ""and t.is_parent_task=1 and t.project_id=? "";
+sql+= ""AND (t.requeriment_id=? OR t.requeriment_id is null)"";"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/TaskDAO.java,450,getObject,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, t.category_id, "" +
+									   ""c.billable as CATEGORY_BILLABLE, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, cnt.instance_id, t.is_unpredictable "" +
+									   ""from planning p, category c, task t LEFT OUTER JOIN "" +
+									   ""(select instance_id, related_task_id from custom_node_template) as cnt on cnt.related_task_id = t.id "" +
+									   ""WHERE t.id = p.id and t.category_id = c.id "" +
+									   ""AND t.id=?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/TaskDAO.java,540,getSubTasksList,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, "" +
+									   ""t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, t.is_unpredictable "" +
+									   ""from task t, planning p "" +
+									   ""WHERE t.id = p.id "" +
+									   ""AND t.task_id=?"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/TaskDAO.java,601,insert,"//insert data of task
+			pstmt = c.prepareStatement(""insert into task (id, name, project_id, requeriment_id, category_id, "" +
+									   ""task_id, is_parent_task, created_by, is_unpredictable) "" +
+									   ""values (?,?,?,?,?,?,?,?,?)"");"
+250,code/experiments/bonus-a/r250/java/com/pandora/dao/TaskDAO.java,677,update,"//update data of task
+			pstmt = c.prepareStatement(""update task set name=?, project_id=?, "" +
+							   		   ""requeriment_id=?, category_id=?, task_id=?, is_parent_task=?, is_unpredictable=? "" +
+							   		   ""where id=?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,324,getPendindCosts,"pstmt = c.prepareStatement(""select e.id, c.project_id, e.user_id, u.name, u.username, p.name as PROJECT_NAME, "" +
+									      ""a.description, a.creation_date, a.final_date, a.iteration, a.rich_text_desc,"" +
+									      ""c.id as COST_ID, c.name as COST_NAME, c.project_id, c.category_id, c.account_code, c.expense_id "" +
+									   ""from expense e, tool_user u, project p, planning a, cost c, cost_installment ci, cost_status cs "" +
+									   ""where e.user_id = u.id and c.project_id = p.id and a.id = e.id "" +
+									      ""and c.expense_id = e.id and ci.cost_id = c.id and cs.id = ci.cost_status_id "" +
+									      ""and cs.state_machine_order = ? "" +
+									      ""and c.project_id in (select project_id from leader where id=?) order by c.project_id, e.user_id"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,363,insertInstallments,"pstmt = c.prepareStatement(""insert into cost_installment (cost_id, installment_num, "" +
+			    							   ""due_date, cost_status_id, value, approver) "" +
+			    							   ""values (?,?,?,?,?,?)"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,414,insertCostHistory,"pstmt = c.prepareStatement(""insert into cost_history (cost_id, installment_num, "" +
+		    							   ""creation_date, name, project_id, category_id, account_code, "" +
+		    							   ""expense_id, due_date, cost_status_id, value, user_id) "" +
+		    							   ""values (?,?,?,?,?,?,?,?,?,?,?,?)"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,457,getObject,"pstmt = c.prepareStatement(""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+					   					""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id "" +
+					   					""from cost c, planning p "" +
+	                   					""where c.id = p.id and c.id = ?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,539,removeByExpense,"pstmt3 = c.prepareStatement(""delete from plan_relation "" +
+										""where plan_related_id in (select id from cost where expense_id=?) "" +
+										""or planning_id in (select id from cost where expense_id=?)"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,605,getListByExpenseId,"pstmt = c.prepareStatement(""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    						   ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id, "" +
+		    						   ""cg.name as CATEGORY_NAME "" +
+		    						   ""from cost c, planning p, category cg "" +
+		    						   ""where c.category_id = cg.id and c.id = p.id and c.expense_id = ? order by c.id"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,633,getListByAccountCode,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+								         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+								       ""from (select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+									                ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id,"" +
+									                ""min(i.due_date) as first, max(i.due_date) as last "" +
+									          ""from cost c, planning p, cost_installment i "" +
+									          ""where c.id = p.id and i.cost_id = c.id and c.project_id = ? and c.account_code = ? "" +
+									   ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+									         ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+									   "") as sub "" + (iniDate!=null?""where ((sub.first >= ? and sub.last <= ?) or (sub.first < ? and sub.last >= ?) or (sub.first < ? and sub.last >= ?))"":"""") +
+									   "" order by sub.expense_id, sub.id"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,675,getListByMetaFieldValue,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+		    					         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+		    					         ""from ("" +
+		    					             ""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    					                ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id, "" +
+		    					                ""min(i.due_date) as first, max(i.due_date) as last "" +
+		    					             ""from planning p, cost_installment i, cost c, additional_field af "" +
+		    					             ""where c.id = p.id and i.cost_id = c.id and c.project_id = ? "" +
+		    					               ""and af.planning_id = c.id and af.meta_field_id = ? and af.value=? "" +
+		    					             ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+		    					               ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" + 
+		    						   "") as sub "" + (iniDate!=null?""where ((sub.first >= ? and sub.last <= ?) or (sub.first < ? and sub.last >= ?) or (sub.first < ? and sub.last >= ?))"":"""") +
+		    						   "" order by sub.expense_id, sub.id"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,721,getListByProject,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+		    					         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, "" +
+		    					         ""sub.expense_id, cg.name as CATEGORY_NAME, pro.name as PROJECT_NAME, sub.user, sub.num_attach "" + 
+		    					         ""from ("" + 
+		    					         ""select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+		    					                ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id, "" + 
+		    					                ""min(i.due_date) as first, max(i.due_date) as last, u.username as user, count(ae.id) as num_attach "" + 
+		    					         ""from cost c "" + 
+		    					             ""inner join planning p on (c.id = p.id) "" + 
+		    					             ""inner join cost_installment i on (i.cost_id = c.id) "" + 
+		    					             ""left join expense e on (c.expense_id = e.id) "" + 
+		    					             ""left join tool_user u on (e.user_id = u.id) "" + 
+		    					             ""left join attachment ae on (ae.planning_id = e.id) "" + 
+		    					         ""where c.project_id = ? "" + 
+		    					         ""group by c.id, c.name, c.project_id, c.category_id, c.account_code,  "" + 
+		    					             ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id, u.username  "" + 
+		    						   "") as sub, category cg, project pro "" +
+		    						   ""where sub.category_id = cg.id and pro.id = sub.project_id "" + 
+		    						   (iniDate!=null?""and ((sub.first >= ? and sub.last <= ?) or (sub.first < ? and sub.last >= ?) or (sub.first < ? and sub.last >= ?))"":"""") + 
+		    						   "" order by sub.expense_id, sub.id"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,786,getListByCategory,"pstmt = c.prepareStatement(""select sub.id, sub.name, sub.project_id, sub.category_id, sub.account_code, "" +
+								         ""sub.description, sub.creation_date, sub.final_date, sub.iteration, sub.expense_id "" + 
+								         ""from (select c.id, c.name, c.project_id, c.category_id, c.account_code, "" + 
+									     ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id,"" +
+									     ""min(i.due_date) as first, max(i.due_date) as last "" +
+					                  ""from cost c, planning p, cost_installment i "" +
+					                  ""where c.id = p.id and i.cost_id = c.id and c.category_id = ? and c.project_id=? "" +
+					                  ""group by c.id, c.name, c.project_id, c.category_id, c.account_code, "" +
+									         ""p.description, p.creation_date, p.final_date, p.iteration, c.expense_id"" +
+		    						  "") as sub "" + (iniDate!=null?""where ((sub.first >= ? and sub.last <= ?) or (sub.first < ? and sub.last >= ?) or (sub.first < ? and sub.last >= ?))"":"""") +									  
+									  "" order by sub.expense_id, sub.id"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,828,getAccountCodesByLeader,"pstmt = c.prepareStatement(""select distinct account_code "" +
+		    						   ""from cost where account_code is not null and project_id in "" +
+		    						   ""(select project_id from resource where id=?)"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java,850,getInstallmentList,"pstmt = c.prepareStatement(""select i.cost_id, i.installment_num, i.due_date, i.cost_status_id, i.value, "" +
+		    							   ""cs.name as STATUS_NAME, cs.state_machine_order, i.approver, t.username "" +
+		    						   ""from cost_status cs, cost_installment i left outer join tool_user t on (t.id = i.approver) "" +
+		    						   ""where i.cost_status_id = cs.id "" +
+		    						   ""and i.cost_id = ? order by i.due_date"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/DataAccess.java,326,getNewId,"pstmt = c.prepareStatement(""update p_sequence set id="" + currentValue);"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/InvoiceDAO.java,49,insert,"pstmt = c.prepareStatement(""insert into invoice (id, name, project_id, "" +
+		    							""category_id, due_date, invoice_status_id, "" +
+		    							""invoice_date, invoice_number, purchase_order, contact) "" +
+										""values (?,?,?,?,?,?,?,?,?,?)"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/InvoiceDAO.java,92,update,"pstmt = c.prepareStatement(""update invoice set name=?, project_id=?, "" +
+									""category_id=?, due_date=?, invoice_status_id=?, "" +
+									""invoice_date=?, invoice_number=?, purchase_order=?, contact=? "" +
+		    						""where id=?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/InvoiceDAO.java,158,getObject,"pstmt = c.prepareStatement(""select i.id, i.name, i.project_id, i.category_id, i.due_date, i.invoice_status_id, "" +
+											""i.invoice_date, i.invoice_number, i.purchase_order, i.contact, p.description, "" +
+											""p.creation_date, p.final_date, pr.name as PROJECT_NAME, isn.name as INVOICE_STATUS, "" +
+											""c.name as CATEGORY_NAME "" +
+									   ""from invoice i, planning p, project pr, invoice_status isn, category c "" +
+									   ""where i.id = p.id and i.project_id = pr.id "" +
+									     ""and i.invoice_status_id = isn.id and i.category_id = c.id "" +
+									     ""and i.id = ?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/InvoiceDAO.java,290,getInvoiceList,"pstmt = c.prepareStatement(""select i.id, i.name, i.project_id, i.category_id, i.due_date, i.invoice_status_id, "" +
+									""i.invoice_date, i.invoice_number, i.purchase_order, i.contact, p.description, "" +
+									""p.creation_date, p.final_date, pr.name as PROJECT_NAME, isn.name as INVOICE_STATUS, "" +
+									""c.name as CATEGORY_NAME, isn.state_machine_order "" +
+									""from invoice i, planning p, project pr, invoice_status isn, category c "" +
+									""where i.id = p.id and i.project_id = pr.id "" +
+									""and i.invoice_status_id = isn.id and i.category_id = c.id "" +
+			     					""and i.project_id = ?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/PlanningRelationDAO.java,41,getRelationList,"pstmt = c.prepareStatement(""select p.id, p.description, p.creation_date, p.final_date, "" +
+							""pr.planning_id, pr.plan_type, pr.plan_related_type, pr.relation_type "" +
+							""from planning p , plan_relation pr "" +
+							""where pr.plan_related_id = p.id and pr.planning_id=?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/PlanningRelationDAO.java,61,getRelationList,"pstmt = c.prepareStatement(""select p.id, p.description, p.creation_date, p.final_date, "" +
+					""pr.planning_id, pr.plan_type, pr.plan_related_type, pr.relation_type "" +
+					""from planning p , plan_relation pr "" +
+					""where pr.planning_id = p.id and pr.plan_related_id=?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,130,getList,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.allow_billable, "" +
+	   				   				 ""p.project_status_id, p.parent_id, p.company_id, p.can_alloc, p.estimated_closure_date, "" +
+	   				   				 ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, p.budget "" +
+	   				   				 ""from project p, planning a "" +
+	   				   				 ""WHERE p.id = a.id and a.final_date is null "" + 
+									 ""AND p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""'"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,161,getProjectAllocation,"//select a user from database
+			pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+									   ""p.project_status_id, p.parent_id, p.company_id, pp.name as PARENT_PROJECT_NAME, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+									   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+									   ""r.can_self_alloc, r.can_see_repository, r.can_see_invoice, p.allow_billable, ps.state_machine_order, "" +
+									   ""(select distinct id from customer where id=c.id and project_id = c.project_id) as IS_CUSTOMER, "" +
+									   ""(select distinct id from resource  where id=c.id and project_id = c.project_id) as IS_RESOURCE, "" +
+									   ""(select distinct id from leader where id=c.id and project_id = c.project_id) as IS_LEADER "" +
+									   ""from planning a, project_status ps, project p LEFT OUTER JOIN project pp on pp.id = p.parent_id, "" +
+									   ""customer c LEFT OUTER JOIN resource r on r.id = c.id and r.project_id = c.project_id "" +
+									   ""WHERE p.id = a.id "" +
+									     ""and p.id = c.project_id "" +
+									     ""and ps.id = p.project_status_id "" +
+									     ""and (c.is_disable is null OR c.is_disable = 0) "" +
+									     ""and c.id = ? and a.final_date is null "" + projFilter +
+									     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' order by p.name"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,229,getProjectRoot,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+									     ""p.project_status_id, p.parent_id, p.company_id, ps.name as PROJECT_STATUS_NAME, "" +
+									     ""p.can_alloc, pp.name as PARENT_PROJECT_NAME, p.allow_billable, ps.state_machine_order, "" +
+									     ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass "" +
+									   ""from planning a, project_status ps, project p LEFT OUTER JOIN project pp on pp.id = p.parent_id "" +
+									   ""where p.id = a.id "" +
+									     ""and ps.id = p.project_status_id "");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,270,getProjectListByParent,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+									   ""p.project_status_id, p.parent_id, p.company_id, p.can_alloc, p.allow_billable, "" +
+									   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, a.final_date "" +
+									   ""from project p, planning a "" + 
+									   ""where p.id = a.id and p.parent_id=?"" + finishWhere);"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,307,getProjectListForManagement,"pstmt = c.prepareStatement(""select distinct p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+			        				   ""p.project_status_id, p.parent_id, p.company_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+			        				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+			        				   ""p.allow_billable, ps.state_machine_order "" +
+			        				   ""from project p, planning a, project_status ps, leader e "" +
+					   				   ""where p.id = a.id and ps.id = p.project_status_id "" + userWhere + hideClosedWhere +
+					   				     ""and (p.can_alloc is null or p.can_alloc='1') and p.id = e.project_id "" +
+					   				     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' "" +
+					   				   ""order by p.name"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,349,getProjectListForWork,"pstmt = c.prepareStatement(""select distinct p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+			        				   ""p.project_status_id, p.parent_id, p.company_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+			        				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+			        				   ""p.allow_billable, ps.state_machine_order, a.final_date "" +
+			        				   ""from project p, planning a, project_status ps, resource r, customer cu "" +
+					   				   ""where p.id = a.id "" +
+								   		 ""and ps.id = p.project_status_id "" +
+					   				     ""and r.id = ? and p.id = r.project_id and cu.id = r.id "" +
+					   				     ""and (cu.is_disable is null or cu.is_disable=0) "" +
+					   				     ""and p.id = cu.project_id "" + nonCloseWhere + allocWhere +
+					   				     ""and p.id <> '"" + ProjectTO.PROJECT_ROOT_ID + ""' "" +
+					   				     ""order by p.name"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,414,getProjectById,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, p.budget, "" +
+					   				   ""p.PROJECT_STATUS_ID, p.parent_id, p.company_id, ps.NAME as PROJECT_STATUS_NAME, p.can_alloc, "" +
+					   				   ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+					   				   ""p.allow_billable, ps.state_machine_order "" +
+					   				   ""from project p, project_status ps, planning a "" +
+					   					""where p.id = a.id "" +
+					   					  ""and ps.id = p.project_status_id "" +
+					   					  ""and p.id=?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,522,insert,"//insert data of project
+			pstmt = c.prepareStatement(""insert into project (id, name, parent_id, project_status_id, can_alloc, "" +
+									   ""repository_url, repository_class, repository_user, repository_pass, "" +
+									   ""estimated_closure_date, allow_billable, budget) "" +
+									   ""values (?,?,?,?,?,?,?,?,?,?,?,?)"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,601,update,"pstmt = c.prepareStatement(""update project set name=?, parent_id=?, project_status_id=?, can_alloc=?, "" +
+									   ""repository_url=?, repository_class=?, repository_user=?, repository_pass=?, "" +
+									   ""estimated_closure_date=?, allow_billable=?, budget=?, company_id=? "" +
+									   ""where id=?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java,756,getProjectByName,"pstmt = c.prepareStatement(""select p.id, p.name, a.description, a.creation_date, p.estimated_closure_date, "" +
+					   				      ""p.project_status_id, p.parent_id, p.company_id, ps.name as PROJECT_STATUS_NAME, p.can_alloc, "" +
+					   				      ""p.repository_url, p.repository_class, p.repository_user, p.repository_pass, "" +
+					   				      ""p.allow_billable, ps.state_machine_order, p.budget "" +
+					   				   ""from project p, project_status ps, planning a "" +
+					   				   ""where p.id = a.id "" +
+					   					  ""and ps.id = p.project_status_id "" +
+					   					  ""and p.name = ?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/TaskDAO.java,286,getTaskListByProject,"String sql = ""select distinct t.id, t.name, t.project_id, t.requeriment_id, t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+			   				     ""p.creation_date, p.final_date, p.iteration, pr.name as project_name, t.is_unpredictable, c.name as CATEGORY_NAME "" +
+			   			 ""from category c, planning p, project pr, task t left outer join ( "" +
+			   			    ""select min(COALESCE(sub.actualSlot, sub.estimSlot)) as firstslot, sub.task_id, sub.project_id, sub.resource_id from ( "" +
+			   			         ""select "" + DBUtil.addDate(dbname, ""rt.actual_date"", ""rta.sequence-1"") + "" as actualSlot, "" +
+			   			       			     DBUtil.addDate(dbname, ""rt.start_date"",  ""rta.sequence-1"") + "" as estimSlot, rt.task_id, rt.project_id, rt.resource_id "" +
+			   			         ""from resource_task rt, resource_task_alloc rta "" +
+			   			         ""where rt.resource_id = rta.resource_id and rt.project_id = rta.project_id and rt.task_id = rta.task_id "" +
+			   			           ""and rt.project_id in ("" + projectList + "") "" +
+			   			     "") as sub "";
+sql = sql + ""where (sub.actualSlot is not null and sub.actualSlot >= ? and sub.actualSlot <= ?) "" +
+	   			               ""or (sub.estimSlot is not null  and sub.estimSlot >= ? and sub.estimSlot <= ?) "";
+sql = sql + ""group by sub.task_id, sub.project_id, sub.resource_id "" +
+			   			 "") as sub2 on (sub2.task_id = t.id and sub2.task_id = t.id and sub2.project_id = t.project_id) "" +		    
+			   			 ""where t.id = p.id and t.project_id = pr.id and pr.id in ("" + projectList + "") and c.id = t.category_id "" +
+			   			 ""order by p.creation_date"";"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/TaskDAO.java,363,getTaskListByRequirement,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, "" +
+									   ""t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, c.name as CATEGORY_NAME, cnt.instance_id, t.is_unpredictable "" +
+									   ""from planning p, category c, task t LEFT OUTER JOIN "" +
+									   ""(select instance_id, related_task_id  from custom_node_template) as cnt on cnt.related_task_id = t.id "" +
+									   ""where t.id = p.id and t.project_id=? "" +
+									   ""and t.category_id = c.id "" + closeConstraint + reqConstraint +
+									   ""order by t.task_id, t.is_parent_task"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/TaskDAO.java,405,getAvailableParentTaskList,"String sql = ""select t.id, t.name, t.requeriment_id, t.project_id, "" +
+					     ""t.task_id, t.category_id, t.is_parent_task, t.created_by, p.description, "" +
+					     ""p.creation_date, p.final_date, p.iteration, t.is_unpredictable "" +
+					     ""from task t, planning p "" +
+					     ""WHERE t.id = p.id "" +
+					     ""and p.FINAL_DATE is null "" +
+					     ""and t.is_parent_task=1 and t.project_id=? "";
+sql+= ""AND (t.requeriment_id=? OR t.requeriment_id is null)"";"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/TaskDAO.java,450,getObject,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, t.category_id, "" +
+									   ""c.billable as CATEGORY_BILLABLE, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, cnt.instance_id, t.is_unpredictable "" +
+									   ""from planning p, category c, task t LEFT OUTER JOIN "" +
+									   ""(select instance_id, related_task_id from custom_node_template) as cnt on cnt.related_task_id = t.id "" +
+									   ""WHERE t.id = p.id and t.category_id = c.id "" +
+									   ""AND t.id=?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/TaskDAO.java,540,getSubTasksList,"pstmt = c.prepareStatement(""select t.id, t.name, t.project_id, t.requeriment_id, "" +
+									   ""t.category_id, t.task_id, t.is_parent_task, t.created_by, p.description, "" +
+									   ""p.creation_date, p.final_date, p.iteration, t.is_unpredictable "" +
+									   ""from task t, planning p "" +
+									   ""WHERE t.id = p.id "" +
+									   ""AND t.task_id=?"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/TaskDAO.java,618,insert,"//insert data of task
+			pstmt = c.prepareStatement(""insert into task (id, name, project_id, requeriment_id, category_id, "" +
+									   ""task_id, is_parent_task, created_by, is_unpredictable) "" +
+									   ""values (?,?,?,?,?,?,?,?,?)"");"
+350,code/experiments/bonus-a/r350/java/com/pandora/dao/TaskDAO.java,694,update,"//update data of task
+			pstmt = c.prepareStatement(""update task set name=?, project_id=?, "" +
+							   		   ""requeriment_id=?, category_id=?, task_id=?, is_parent_task=?, is_unpredictable=? "" +
+							   		   ""where id=?"");"

@@ -1,0 +1,26 @@
+{
+  "files": 63,
+  "metric": "Literal substring occurrences including comments, not SQL statements or validated findings",
+  "token_counts": {
+    "prepareStatement": 432,
+    "createStatement": 0,
+    "'\" +": 54
+  },
+  "files_with_token": {
+    "prepareStatement": 62,
+    "createStatement": 0,
+    "'\" +": 16
+  },
+  "primary_key_lengths": {
+    "1": 13,
+    "2": 4,
+    "3": 3,
+    "4": 2,
+    "5": 2
+  },
+  "null_declarations": {
+    "NOT NULL": 75,
+    "unspecified": 36,
+    "NULL": 64
+  }
+}
