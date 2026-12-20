@@ -1,0 +1,5 @@
+﻿revision,ddl_tables,scope_tables,columns,internal_fks,dao_files,prepare_tokens,bind_tokens,execute_tokens,java_sql_spans
+120,78,23,162,37,6,76,226,76,76
+250,83,24,173,38,6,77,249,77,77
+348,83,24,175,39,6,77,253,77,77
+350,83,24,175,39,6,77,253,77,77

@@ -1,0 +1,885 @@
+{
+  "revision": "SVN r348",
+  "tables": [
+    {
+      "name": "cost_status",
+      "columns": [
+        {
+          "name": "id",
+          "ordinal": 1,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "id varchar(10) not null",
+          "line": 794
+        },
+        {
+          "name": "name",
+          "ordinal": 2,
+          "type": "varchar (50)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "name varchar (50) not null",
+          "line": 795
+        },
+        {
+          "name": "description",
+          "ordinal": 3,
+          "type": "varchar (100)",
+          "null_declaration": null,
+          "default_explicit": null,
+          "declaration": "description varchar (100)",
+          "line": 796
+        },
+        {
+          "name": "state_machine_order",
+          "ordinal": 4,
+          "type": "bigint(4)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "state_machine_order bigint(4) not null",
+          "line": 797
+        }
+      ],
+      "primary_key": {
+        "name": "pk_cost_status",
+        "columns": [
+          "id"
+        ],
+        "line": 798
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 793,
+      "end_line": 799,
+      "ddl": "create table cost_status (\n\tid varchar(10) not null,\n\tname varchar (50) not null,\n\tdescription varchar (100),\n\tstate_machine_order bigint(4) not null,\nprimary key pk_cost_status (id)\n);"
+    },
+    {
+      "name": "cost",
+      "columns": [
+        {
+          "name": "id",
+          "ordinal": 1,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "id varchar(10) NOT NULL",
+          "line": 802
+        },
+        {
+          "name": "name",
+          "ordinal": 2,
+          "type": "varchar(30)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "name varchar(30) NOT NULL",
+          "line": 803
+        },
+        {
+          "name": "project_id",
+          "ordinal": 3,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "project_id varchar(10) NOT NULL",
+          "line": 804
+        },
+        {
+          "name": "category_id",
+          "ordinal": 4,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "category_id varchar(10) NOT NULL",
+          "line": 805
+        },
+        {
+          "name": "account_code",
+          "ordinal": 5,
+          "type": "varchar(30)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "account_code varchar(30) NULL",
+          "line": 806
+        },
+        {
+          "name": "expense_id",
+          "ordinal": 6,
+          "type": "varchar(10)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "expense_id varchar(10) NULL",
+          "line": 807
+        }
+      ],
+      "primary_key": {
+        "name": "pk_cost",
+        "columns": [
+          "id"
+        ],
+        "line": 808
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 801,
+      "end_line": 809,
+      "ddl": "create table cost (\n\tid varchar(10) NOT NULL,\n\tname varchar(30) NOT NULL,\n\tproject_id varchar(10) NOT NULL,\n    category_id varchar(10) NOT NULL,\n\taccount_code varchar(30) NULL,\n\texpense_id varchar(10) NULL,\nprimary key pk_cost (id)\t\n);"
+    },
+    {
+      "name": "cost_installment",
+      "columns": [
+        {
+          "name": "cost_id",
+          "ordinal": 1,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "cost_id varchar(10) NOT NULL",
+          "line": 812
+        },
+        {
+          "name": "installment_num",
+          "ordinal": 2,
+          "type": "int(4)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "installment_num int(4) NOT NULL",
+          "line": 813
+        },
+        {
+          "name": "due_date",
+          "ordinal": 3,
+          "type": "timestamp",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "due_date timestamp NOT NULL",
+          "line": 814
+        },
+        {
+          "name": "cost_status_id",
+          "ordinal": 4,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "cost_status_id varchar(10) NOT NULL",
+          "line": 815
+        },
+        {
+          "name": "approver",
+          "ordinal": 5,
+          "type": "varchar(10)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "approver varchar(10) NULL",
+          "line": 816
+        },
+        {
+          "name": "value",
+          "ordinal": 6,
+          "type": "bigint(20)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "value bigint(20) NOT NULL",
+          "line": 817
+        }
+      ],
+      "primary_key": {
+        "name": "pk_cost_installment",
+        "columns": [
+          "cost_id",
+          "installment_num"
+        ],
+        "line": 818
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 811,
+      "end_line": 819,
+      "ddl": "create table cost_installment (\n\tcost_id varchar(10) NOT NULL,\n\tinstallment_num int(4) NOT NULL,\n\tdue_date timestamp NOT NULL,\n\tcost_status_id varchar(10) NOT NULL,\n\tapprover varchar(10) NULL,\n\tvalue bigint(20) NOT NULL,\nprimary key pk_cost_installment (cost_id, installment_num)\t\n);"
+    },
+    {
+      "name": "cost_history",
+      "columns": [
+        {
+          "name": "cost_id",
+          "ordinal": 1,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "cost_id varchar(10) NOT NULL",
+          "line": 822
+        },
+        {
+          "name": "installment_num",
+          "ordinal": 2,
+          "type": "int(4)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "installment_num int(4) NOT NULL",
+          "line": 823
+        },
+        {
+          "name": "creation_date",
+          "ordinal": 3,
+          "type": "timestamp",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "creation_date timestamp NOT NULL",
+          "line": 824
+        },
+        {
+          "name": "name",
+          "ordinal": 4,
+          "type": "varchar(30)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "name varchar(30) NOT NULL",
+          "line": 825
+        },
+        {
+          "name": "project_id",
+          "ordinal": 5,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "project_id varchar(10) NOT NULL",
+          "line": 826
+        },
+        {
+          "name": "category_id",
+          "ordinal": 6,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "category_id varchar(10) NOT NULL",
+          "line": 827
+        },
+        {
+          "name": "account_code",
+          "ordinal": 7,
+          "type": "varchar(30)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "account_code varchar(30) NULL",
+          "line": 828
+        },
+        {
+          "name": "expense_id",
+          "ordinal": 8,
+          "type": "varchar(10)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "expense_id varchar(10) NULL",
+          "line": 829
+        },
+        {
+          "name": "due_date",
+          "ordinal": 9,
+          "type": "timestamp",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "due_date timestamp NOT NULL",
+          "line": 830
+        },
+        {
+          "name": "cost_status_id",
+          "ordinal": 10,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "cost_status_id varchar(10) NOT NULL",
+          "line": 831
+        },
+        {
+          "name": "value",
+          "ordinal": 11,
+          "type": "bigint(20)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "value bigint(20) NOT NULL",
+          "line": 832
+        },
+        {
+          "name": "user_id",
+          "ordinal": 12,
+          "type": "varchar(10)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "user_id varchar(10) NULL",
+          "line": 833
+        }
+      ],
+      "primary_key": {
+        "name": "pk_cost_history",
+        "columns": [
+          "cost_id",
+          "installment_num",
+          "creation_date"
+        ],
+        "line": 834
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 821,
+      "end_line": 835,
+      "ddl": "create table cost_history (\n\tcost_id varchar(10) NOT NULL,\n\tinstallment_num int(4) NOT NULL,\n\tcreation_date timestamp NOT NULL,\n\tname varchar(30) NOT NULL,\n\tproject_id varchar(10) NOT NULL,\n    category_id varchar(10) NOT NULL,\n\taccount_code varchar(30) NULL,\n\texpense_id varchar(10) NULL,\n\tdue_date timestamp NOT NULL,\n\tcost_status_id varchar(10) NOT NULL,\n\tvalue bigint(20) NOT NULL,\n\tuser_id varchar(10) NULL,\t\nprimary key pk_cost_history (cost_id, installment_num, creation_date)\t\n);"
+    },
+    {
+      "name": "expense",
+      "columns": [
+        {
+          "name": "id",
+          "ordinal": 1,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "id varchar(10) NOT NULL",
+          "line": 839
+        },
+        {
+          "name": "project_id",
+          "ordinal": 2,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "project_id varchar(10) NOT NULL",
+          "line": 840
+        },
+        {
+          "name": "user_id",
+          "ordinal": 3,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "user_id varchar(10) NOT NULL",
+          "line": 841
+        }
+      ],
+      "primary_key": {
+        "name": "pk_expense",
+        "columns": [
+          "id"
+        ],
+        "line": 842
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 838,
+      "end_line": 843,
+      "ddl": "create table expense (\n\tid varchar(10) NOT NULL,\n\tproject_id varchar(10) NOT NULL,\n    user_id varchar(10) NOT NULL,\nprimary key pk_expense (id)\n);"
+    },
+    {
+      "name": "invoice_status",
+      "columns": [
+        {
+          "name": "id",
+          "ordinal": 1,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "id varchar(10) not null",
+          "line": 846
+        },
+        {
+          "name": "name",
+          "ordinal": 2,
+          "type": "varchar (50)",
+          "null_declaration": null,
+          "default_explicit": null,
+          "declaration": "name varchar (50)",
+          "line": 847
+        },
+        {
+          "name": "description",
+          "ordinal": 3,
+          "type": "varchar (100)",
+          "null_declaration": null,
+          "default_explicit": null,
+          "declaration": "description varchar (100)",
+          "line": 848
+        },
+        {
+          "name": "state_machine_order",
+          "ordinal": 4,
+          "type": "bigint(4)",
+          "null_declaration": null,
+          "default_explicit": null,
+          "declaration": "state_machine_order bigint(4)",
+          "line": 849
+        }
+      ],
+      "primary_key": {
+        "name": "pk_invoice_status",
+        "columns": [
+          "id"
+        ],
+        "line": 850
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 845,
+      "end_line": 851,
+      "ddl": "create table invoice_status (\n\tid varchar(10) not null,\n\tname varchar (50),\n\tdescription varchar (100),\n\tstate_machine_order bigint(4),\nprimary key pk_invoice_status (id)\n);"
+    },
+    {
+      "name": "invoice",
+      "columns": [
+        {
+          "name": "id",
+          "ordinal": 1,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "id varchar(10) NOT NULL",
+          "line": 854
+        },
+        {
+          "name": "name",
+          "ordinal": 2,
+          "type": "varchar(50)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "name varchar(50) NOT NULL",
+          "line": 855
+        },
+        {
+          "name": "project_id",
+          "ordinal": 3,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "project_id varchar(10) NOT NULL",
+          "line": 856
+        },
+        {
+          "name": "category_id",
+          "ordinal": 4,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "category_id varchar(10) NOT NULL",
+          "line": 857
+        },
+        {
+          "name": "due_date",
+          "ordinal": 5,
+          "type": "timestamp",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "due_date timestamp NOT NULL",
+          "line": 858
+        },
+        {
+          "name": "invoice_status_id",
+          "ordinal": 6,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "invoice_status_id varchar(10) NOT NULL",
+          "line": 859
+        },
+        {
+          "name": "invoice_date",
+          "ordinal": 7,
+          "type": "timestamp",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "invoice_date timestamp NULL",
+          "line": 860
+        },
+        {
+          "name": "invoice_number",
+          "ordinal": 8,
+          "type": "varchar(40)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "invoice_number varchar(40) NULL",
+          "line": 861
+        },
+        {
+          "name": "purchase_order",
+          "ordinal": 9,
+          "type": "varchar(40)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "purchase_order varchar(40) NULL",
+          "line": 862
+        },
+        {
+          "name": "contact",
+          "ordinal": 10,
+          "type": "varchar(70)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "contact varchar(70) NULL",
+          "line": 863
+        }
+      ],
+      "primary_key": {
+        "name": "pk_invoice",
+        "columns": [
+          "id"
+        ],
+        "line": 864
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 853,
+      "end_line": 865,
+      "ddl": "create table invoice (\n\tid varchar(10) NOT NULL,\n\tname varchar(50) NOT NULL,\n\tproject_id varchar(10) NOT NULL,\n    category_id varchar(10) NOT NULL,\n\tdue_date timestamp NOT NULL,\n\tinvoice_status_id varchar(10) NOT NULL,\n\tinvoice_date timestamp NULL,\n\tinvoice_number varchar(40) NULL,\n\tpurchase_order varchar(40) NULL,\n\tcontact varchar(70) NULL,\nprimary key pk_invoice (id)\t\n);"
+    },
+    {
+      "name": "invoice_item",
+      "columns": [
+        {
+          "name": "invoice_id",
+          "ordinal": 1,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "invoice_id varchar(10) NOT NULL",
+          "line": 868
+        },
+        {
+          "name": "invoice_item_id",
+          "ordinal": 2,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "invoice_item_id varchar(10) NOT NULL",
+          "line": 869
+        },
+        {
+          "name": "name",
+          "ordinal": 3,
+          "type": "varchar(50)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "name varchar(50) null",
+          "line": 870
+        },
+        {
+          "name": "type",
+          "ordinal": 4,
+          "type": "int(1)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "type int(1) NOT NULL",
+          "line": 871
+        },
+        {
+          "name": "price",
+          "ordinal": 5,
+          "type": "bigint(20)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "price bigint(20) NOT NULL",
+          "line": 872
+        },
+        {
+          "name": "amount",
+          "ordinal": 6,
+          "type": "int(3)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "amount int(3) NOT NULL",
+          "line": 873
+        },
+        {
+          "name": "type_index",
+          "ordinal": 7,
+          "type": "int(2)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "type_index int(2) NOT NULL",
+          "line": 874
+        }
+      ],
+      "primary_key": {
+        "name": "pk_invoice_item",
+        "columns": [
+          "invoice_id",
+          "invoice_item_id"
+        ],
+        "line": 875
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 867,
+      "end_line": 876,
+      "ddl": "create table invoice_item (\n\tinvoice_id varchar(10) NOT NULL,\n\tinvoice_item_id varchar(10) NOT NULL,\n\tname varchar(50) null,\n\ttype int(1) NOT NULL,\n\tprice bigint(20) NOT NULL,\n    amount int(3) NOT NULL,\n    type_index int(2) NOT NULL,\nprimary key pk_invoice_item (invoice_id, invoice_item_id)\t\n);"
+    },
+    {
+      "name": "invoice_history",
+      "columns": [
+        {
+          "name": "invoice_id",
+          "ordinal": 1,
+          "type": "varchar (10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "invoice_id varchar (10) not null",
+          "line": 879
+        },
+        {
+          "name": "creation_date",
+          "ordinal": 2,
+          "type": "timestamp",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "creation_date timestamp not null",
+          "line": 880
+        },
+        {
+          "name": "name",
+          "ordinal": 3,
+          "type": "varchar(50)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "name varchar(50) NOT NULL",
+          "line": 881
+        },
+        {
+          "name": "category_id",
+          "ordinal": 4,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "category_id varchar(10) NOT NULL",
+          "line": 882
+        },
+        {
+          "name": "invoice_status_id",
+          "ordinal": 5,
+          "type": "varchar(10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "invoice_status_id varchar(10) NOT NULL",
+          "line": 883
+        },
+        {
+          "name": "due_date",
+          "ordinal": 6,
+          "type": "timestamp",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "due_date timestamp NOT NULL",
+          "line": 884
+        },
+        {
+          "name": "invoice_date",
+          "ordinal": 7,
+          "type": "timestamp",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "invoice_date timestamp NULL",
+          "line": 885
+        },
+        {
+          "name": "invoice_number",
+          "ordinal": 8,
+          "type": "varchar(40)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "invoice_number varchar(40) NULL",
+          "line": 886
+        },
+        {
+          "name": "purchase_order",
+          "ordinal": 9,
+          "type": "varchar(40)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "purchase_order varchar(40) NULL",
+          "line": 887
+        },
+        {
+          "name": "contact",
+          "ordinal": 10,
+          "type": "varchar(70)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "contact varchar(70) NULL",
+          "line": 888
+        },
+        {
+          "name": "description",
+          "ordinal": 11,
+          "type": "TEXT",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "description TEXT NULL",
+          "line": 889
+        },
+        {
+          "name": "total_price",
+          "ordinal": 12,
+          "type": "bigint(20)",
+          "null_declaration": "NULL",
+          "default_explicit": null,
+          "declaration": "total_price bigint(20) NULL",
+          "line": 890
+        },
+        {
+          "name": "user_id",
+          "ordinal": 13,
+          "type": "varchar (10)",
+          "null_declaration": "NOT NULL",
+          "default_explicit": null,
+          "declaration": "user_id varchar (10) not null",
+          "line": 891
+        }
+      ],
+      "primary_key": {
+        "name": "pk_invoice_hist",
+        "columns": [
+          "invoice_id",
+          "creation_date"
+        ],
+        "line": 892
+      },
+      "unique_keys": [],
+      "indexes": [],
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 878,
+      "end_line": 893,
+      "ddl": "create table invoice_history (\n\tinvoice_id varchar (10) not null,\n\tcreation_date timestamp not null,\n\tname varchar(50) NOT NULL,\n    category_id varchar(10) NOT NULL,\n    invoice_status_id varchar(10) NOT NULL,\n\tdue_date timestamp NOT NULL,\n\tinvoice_date timestamp NULL,\n\tinvoice_number varchar(40) NULL,\n\tpurchase_order varchar(40) NULL,\n\tcontact varchar(70) NULL,\n\tdescription TEXT NULL,\n\ttotal_price bigint(20) NULL,\n\tuser_id varchar (10) not null,\nprimary key pk_invoice_hist (invoice_id, creation_date)\n);"
+    }
+  ],
+  "foreign_keys": [
+    {
+      "table": "invoice",
+      "constraint": "invoice_category",
+      "columns": [
+        "category_id"
+      ],
+      "target": "category",
+      "target_columns": [
+        "id"
+      ],
+      "actions_explicit": null,
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 1001,
+      "end_line": 1001,
+      "revision": "SVN r348",
+      "repository_revision": "20d94594f7d7942bef85c50494fb53cc38b1c457",
+      "segment": "24+9"
+    },
+    {
+      "table": "invoice",
+      "constraint": "invoice_status",
+      "columns": [
+        "invoice_status_id"
+      ],
+      "target": "invoice_status",
+      "target_columns": [
+        "id"
+      ],
+      "actions_explicit": null,
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 1003,
+      "end_line": 1003,
+      "revision": "SVN r348",
+      "repository_revision": "20d94594f7d7942bef85c50494fb53cc38b1c457",
+      "segment": "+9"
+    },
+    {
+      "table": "invoice",
+      "constraint": "invoice_planning",
+      "columns": [
+        "id"
+      ],
+      "target": "planning",
+      "target_columns": [
+        "id"
+      ],
+      "actions_explicit": null,
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 1005,
+      "end_line": 1005,
+      "revision": "SVN r348",
+      "repository_revision": "20d94594f7d7942bef85c50494fb53cc38b1c457",
+      "segment": "24+9"
+    },
+    {
+      "table": "invoice_item",
+      "constraint": "inv_item_invoice",
+      "columns": [
+        "invoice_id"
+      ],
+      "target": "invoice",
+      "target_columns": [
+        "id"
+      ],
+      "actions_explicit": null,
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 1007,
+      "end_line": 1007,
+      "revision": "SVN r348",
+      "repository_revision": "20d94594f7d7942bef85c50494fb53cc38b1c457",
+      "segment": "+9"
+    },
+    {
+      "table": "cost",
+      "constraint": "cost_project",
+      "columns": [
+        "project_id"
+      ],
+      "target": "project",
+      "target_columns": [
+        "id"
+      ],
+      "actions_explicit": null,
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 1169,
+      "end_line": 1169,
+      "revision": "SVN r348",
+      "repository_revision": "20d94594f7d7942bef85c50494fb53cc38b1c457",
+      "segment": "24+9"
+    },
+    {
+      "table": "cost",
+      "constraint": "cost_planning",
+      "columns": [
+        "id"
+      ],
+      "target": "planning",
+      "target_columns": [
+        "id"
+      ],
+      "actions_explicit": null,
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 1171,
+      "end_line": 1171,
+      "revision": "SVN r348",
+      "repository_revision": "20d94594f7d7942bef85c50494fb53cc38b1c457",
+      "segment": "24+9"
+    },
+    {
+      "table": "cost_installment",
+      "constraint": "cost_inst_cost",
+      "columns": [
+        "cost_id"
+      ],
+      "target": "cost",
+      "target_columns": [
+        "id"
+      ],
+      "actions_explicit": null,
+      "source": "code/plandora/reference/r348/mysql.sql",
+      "start_line": 1173,
+      "end_line": 1173,
+      "revision": "SVN r348",
+      "repository_revision": "20d94594f7d7942bef85c50494fb53cc38b1c457",
+      "segment": "+9"
+    }
+  ]
+}

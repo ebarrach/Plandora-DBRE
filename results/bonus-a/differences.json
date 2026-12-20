@@ -1,0 +1,150 @@
+[
+  {
+    "old_revision": 120,
+    "new_revision": 250,
+    "kind": "column",
+    "object": "company.address",
+    "old": null,
+    "new": {
+      "type": "varchar(255)",
+      "null_declaration": "NULL",
+      "default_explicit": null
+    },
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:105"
+  },
+  {
+    "old_revision": 120,
+    "new_revision": 250,
+    "kind": "column",
+    "object": "company.city",
+    "old": null,
+    "new": {
+      "type": "varchar(255)",
+      "null_declaration": "NULL",
+      "default_explicit": null
+    },
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:106"
+  },
+  {
+    "old_revision": 120,
+    "new_revision": 250,
+    "kind": "column",
+    "object": "company.company_number",
+    "old": null,
+    "new": {
+      "type": "varchar(255)",
+      "null_declaration": "NULL",
+      "default_explicit": null
+    },
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:104"
+  },
+  {
+    "old_revision": 120,
+    "new_revision": 250,
+    "kind": "column",
+    "object": "company.country",
+    "old": null,
+    "new": {
+      "type": "varchar(100)",
+      "null_declaration": "NULL",
+      "default_explicit": null
+    },
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:108"
+  },
+  {
+    "old_revision": 120,
+    "new_revision": 250,
+    "kind": "column",
+    "object": "company.state_province",
+    "old": null,
+    "new": {
+      "type": "varchar(50)",
+      "null_declaration": "NULL",
+      "default_explicit": null
+    },
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:107"
+  },
+  {
+    "old_revision": 120,
+    "new_revision": 250,
+    "kind": "column",
+    "object": "project.budget",
+    "old": null,
+    "new": {
+      "type": "bigint(20)",
+      "null_declaration": "NOT NULL",
+      "default_explicit": null
+    },
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:248"
+  },
+  {
+    "old_revision": 120,
+    "new_revision": 250,
+    "kind": "table",
+    "object": "resource_task_alloc_plann",
+    "old": "absent",
+    "new": "present",
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:347"
+  },
+  {
+    "old_revision": 120,
+    "new_revision": 250,
+    "kind": "foreign key",
+    "object": "('resource_task_alloc_plann', ('task_id', 'resource_id', 'project_id'), 'resource_task', ('task_id', 'resource_id', 'project_id'))",
+    "old": null,
+    "new": [
+      "alloc_plan_res_task",
+      null
+    ],
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:1072"
+  },
+  {
+    "old_revision": 250,
+    "new_revision": 348,
+    "kind": "column",
+    "object": "resource_task.approved",
+    "old": null,
+    "new": {
+      "type": "int(1)",
+      "null_declaration": "NULL",
+      "default_explicit": null
+    },
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:291"
+  },
+  {
+    "old_revision": 250,
+    "new_revision": 348,
+    "kind": "column",
+    "object": "resource_task.approver_id",
+    "old": null,
+    "new": {
+      "type": "varchar (10)",
+      "null_declaration": "NULL",
+      "default_explicit": null
+    },
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:290"
+  },
+  {
+    "old_revision": 250,
+    "new_revision": 348,
+    "kind": "foreign key",
+    "object": "('resource_task', ('approver_id',), 'tool_user', ('id',))",
+    "old": null,
+    "new": [
+      "approver_res_task_fk",
+      null
+    ],
+    "old_anchor": "",
+    "new_anchor": "mysql.sql:1071"
+  }
+]

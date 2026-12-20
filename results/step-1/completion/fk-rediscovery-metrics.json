@@ -1,0 +1,10 @@
+{
+  "universe": "Directed, ordered table/column tuple pairs inside the historical 24 tables. Boundary excluded.",
+  "rule": "Equality in a query scope without OR; match full destination PK ordered by PK, exact normalized types; try both orientations. FK declarations used only for evaluation.",
+  "limitations": "No self-join inference. No runtime membership validation. Same-name and subset relationships alone are insufficient. FP means absent from DDL gold only.",
+  "tp": 24,
+  "fp": 16,
+  "fn": 15,
+  "precision": 0.6,
+  "recall": 0.6153846153846154
+}
