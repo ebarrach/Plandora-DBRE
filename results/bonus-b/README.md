@@ -1,6 +1,6 @@
 # Bonus B — Coûts et facturation sur 33 tables
 
-**Analyse technique réalisée sur un périmètre proposé. Validation pédagogique en attente.** Référence Plandora SVN r348, snapshot Git `20d94594f7d7942bef85c50494fb53cc38b1c457`.
+**Analyse technique réalisée sur un périmètre validé par l’équipe enseignante.** Référence Plandora SVN r348, snapshot Git `20d94594f7d7942bef85c50494fb53cc38b1c457`.
 
 Le DDL MySQL contient **83 tables distinctes**, dont les 24 historiques, les neuf ajoutées et 50 hors périmètre élargi. Le registre comprend **39 FK dans les 24**, **4 entre les deux groupes**, **3 dans les neuf nouvelles** et **26 entre les 33 et le reste**. Une table citée dans le SQL peut rester à l’extérieur du périmètre. [24 historiques](../../method/analysis/scope-tables.txt) · [+9](scope-plus9.txt) · [Union 33](scope-33.txt) · [Inventaire +9](schema-plus9.json) · [Inventaire 33](schema-33.json) · [Frontières FK](schema-fk-boundaries.csv)
 

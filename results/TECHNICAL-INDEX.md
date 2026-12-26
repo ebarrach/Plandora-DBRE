@@ -10,7 +10,7 @@ Branche `feature/finalize-dbre`, créée depuis `develop` à `20d94594f7d7942bef
 | J3 · dix évolutions distinctes | [Synthèse de trois](step-3/J3-report.md), [synthèse de dix](step-3/Step3_rapport.md), S1–S13 | Un doublon et une matrice initiale sur seulement trois scénarios | Dix retenus, S13 rattaché à S3, S6/S7 en réserve, contrôle de 1 253 lignes et des ancres Java | [Registre et matrice](step-3/completion/README.md) |
 | J4 · qualités, défauts et recommandations | [Schéma](step-4/schema-quality/J4_1_schema_quality.md), [code](step-4/code-quality/J4_2_code_quality_report.md), [priorités](step-4/recommendations/J4_3_recommendations.md) | Portée des comptages, transaction et conclusions trop générales | Relecture des flux, conditions et dénominateurs. Comptage par fichier et analyse conditionnelle de l’ordre des suppressions | [Vérifié statiquement](step-4/technical-review.md) |
 | Bonus A · ≥3 versions | [Provenance r348](../legal/PROVENANCE.md) | Sources anciennes et récentes à acquérir | Exports officiels r120/r250/r350 et référence r348, empreintes et 11 différences DDL | [Comparaison livrée sur DDL et six DAO](bonus-a/README.md) |
-| Bonus B · J2 à 33 tables | Exports J2 existants du schéma global | Extension à définir, analyser et rapprocher | 83 DDL, 33 analysées, 50 dehors, neuf tables confirmées en Java et dans les exports, LSS et frontières | [Livré, validation pédagogique en attente](bonus-b/README.md) |
+| Bonus B · J2 à 33 tables | Exports J2 existants du schéma global | Extension à définir, analyser et rapprocher | 83 DDL, 33 analysées, 50 dehors, neuf tables confirmées en Java et dans les exports, LSS et frontières | [Livré, périmètre validé par l’équipe enseignante](bonus-b/README.md) |
 
 ## Reproduction et exécutions observées
 
@@ -38,7 +38,7 @@ Pour rejouer la partie documentaire sur le dépôt, exécuter dans l’ordre les
 
 ## Décisions et contrôles ouverts
 
-- **Bonus B.** L’équipe enseignante doit valider pédagogiquement la définition du périmètre proposé. Les neuf tables sont analysées.
+- **Bonus B.** L’équipe enseignante a validé la définition du périmètre. Les neuf tables sont analysées.
 - **Déploiement.** Les configurations SQL et Jasper binaires sans source demandent un inventaire autorisé des instances réelles pour établir les usages encore inconnus. Le [registre B](bonus-b/unresolved.csv) permet de cibler la vérification.
 - **Évolutions.** Les fiches J3 décrivent les hypothèses, préconditions, validations et retours arrière. Sur un clone isolé, mesurer les anomalies, valider le sens des NULL et vérifier les transactions lorsque l’équipe choisit un scénario.
 - **Contrôles hors session.** Les essais d’application, les requêtes sur des données vivantes, les migrations, une nouvelle extraction SQLInspect et les imports DB-MAIN/Lucidchart n’ont pas été effectués. La comparaison A du code est limitée à l’échantillon déclaré.
