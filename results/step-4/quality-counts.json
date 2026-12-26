@@ -13,10 +13,10 @@
   },
   "primary_key_lengths": {
     "1": 13,
-    "2": 4,
-    "3": 3,
+    "5": 2,
     "4": 2,
-    "5": 2
+    "2": 4,
+    "3": 3
   },
   "null_declarations": {
     "NOT NULL": 75,

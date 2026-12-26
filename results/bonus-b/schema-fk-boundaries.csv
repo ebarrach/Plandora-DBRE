@@ -1,73 +1,73 @@
 ﻿table,constraint,columns,target,target_columns,actions_explicit,source,start_line,end_line,revision,repository_revision,segment
-user_edi_link,user_user_edi_link,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,991,991,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-artifact_template,artif_templ_category,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,995,995,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-artifact,artifact_planning,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,999,999,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-invoice,invoice_category,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1001,1001,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24+9
-invoice,invoice_status,"[""invoice_status_id""]",invoice_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1003,1003,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,+9
-invoice,invoice_planning,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1005,1005,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24+9
-invoice_item,inv_item_invoice,"[""invoice_id""]",invoice,"[""id""]",,code/plandora/reference/r348/mysql.sql,1007,1007,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,+9
-tool_user,user_department,"[""department_id""]",department,"[""id""]",,code/plandora/reference/r348/mysql.sql,1009,1009,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-tool_user,user_area,"[""area_id""]",area,"[""id""]",,code/plandora/reference/r348/mysql.sql,1011,1011,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-tool_user,user_function,"[""function_id""]",function,"[""id""]",,code/plandora/reference/r348/mysql.sql,1013,1013,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-tool_user,user_company,"[""company_id""]",company,"[""id""]",,code/plandora/reference/r348/mysql.sql,1015,1015,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-customer,customer_user,"[""id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1017,1017,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-resource,resource_customer,"[""id"", ""project_id""]",customer,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1019,1019,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-leader,leader_resource,"[""id"", ""project_id""]",resource,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1021,1021,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-root,root_leader,"[""id"", ""project_id""]",leader,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1023,1023,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-customer,customer_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1025,1025,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-project,project_parent_project,"[""parent_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1027,1027,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-project,project_status_project,"[""project_status_id""]",project_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1029,1029,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-project,proj_company,"[""company_id""]",company,"[""id""]",,code/plandora/reference/r348/mysql.sql,1031,1031,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-requeriment,req_parent,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1033,1033,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-requeriment,req_cat,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1035,1035,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-project,project_parent,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1037,1037,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-requeriment,req_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1039,1039,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-requeriment,req_status_req,"[""requeriment_status_id""]",requeriment_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1041,1041,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-requeriment,req_user,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1043,1043,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-requeriment_history,req_hist_req,"[""requeriment_id""]",requeriment,"[""id""]",,code/plandora/reference/r348/mysql.sql,1045,1045,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-requeriment_history,req_hist_status,"[""requeriment_status_id""]",requeriment_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1047,1047,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-requeriment_history,req_hist_user,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1049,1049,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-project_history,prj_hist_prj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1051,1051,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-project_history,prj_hist_status,"[""project_status_id""]",project_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1053,1053,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-task,task_parent,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1055,1055,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-task,task_proj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1057,1057,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-task,task_req,"[""requeriment_id""]",requeriment,"[""id""]",,code/plandora/reference/r348/mysql.sql,1059,1059,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-task,task_cat,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1061,1061,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-task,task_task,"[""task_id""]",task,"[""id""]",,code/plandora/reference/r348/mysql.sql,1063,1063,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-resource_task,task_res_task,"[""task_id""]",task,"[""id""]",,code/plandora/reference/r348/mysql.sql,1065,1065,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-resource_task,res_res_task,"[""resource_id"", ""project_id""]",resource,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1067,1067,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-resource_task,res_task_status_task,"[""task_status_id""]",task_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1069,1069,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-resource_task,approver_res_task_fk,"[""approver_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1071,1071,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-task_history,task_hist_res_task,"[""task_id"", ""resource_id"", ""project_id""]",resource_task,"[""task_id"", ""resource_id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1073,1073,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-task_history,task_hist_status_task,"[""task_status_id""]",task_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1075,1075,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-task_history,task_hist_user,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1077,1077,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-resource_task_alloc,alloc_res_task,"[""task_id"", ""resource_id"", ""project_id""]",resource_task,"[""task_id"", ""resource_id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1079,1079,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-resource_task_alloc_plann,alloc_plan_res_task,"[""task_id"", ""resource_id"", ""project_id""]",resource_task,"[""task_id"", ""resource_id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1081,1081,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-report,report_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1083,1083,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-report,report_cat,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1085,1085,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-preference,user_preference,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1091,1091,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-meta_field,meta_field_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1093,1093,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-meta_field,meta_field_category,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1095,1095,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-additional_field,addinfo_field_planning,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1097,1097,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-category,cat_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1101,1101,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-occurrence,occur_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1103,1103,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-occurrence,occurrence_parent,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1105,1105,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-occurrence_dependency,occur_depend_planning,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1115,1115,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-risk,risk_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1121,1121,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-attachment,planning_attach,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1127,1127,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-discussion_topic,planning_disc_topic,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1131,1131,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-discussion_topic,user_disc_topic,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1135,1135,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-discussion,discussion_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1137,1137,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-discussion,discussion_category,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1139,1139,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-plan_relation,plan_plan_relation,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1141,1141,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-resource_capacity,res_cap_resource,"[""resource_id"", ""project_id""]",resource,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1151,1151,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24
-customer_function,cus_func_customer,"[""customer_id""]",customer,"[""id""]",,code/plandora/reference/r348/mysql.sql,1153,1153,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-customer_function,cus_func_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1155,1155,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-customer_function,cus_func_function,"[""function_id""]",function,"[""id""]",,code/plandora/reference/r348/mysql.sql,1157,1157,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-repository_file_project,proj_rep_file_proj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1159,1159,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-repository_file_plan,rep_file_plan_plan,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1165,1165,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-repository_policy,rep_polic_prj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1167,1167,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
-cost,cost_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1169,1169,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24+9
-cost,cost_planning,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1171,1171,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,24+9
-cost_installment,cost_inst_cost,"[""cost_id""]",cost,"[""id""]",,code/plandora/reference/r348/mysql.sql,1173,1173,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,+9
-project_report,proj_rep_proj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1177,1177,SVN r348,20d94594f7d7942bef85c50494fb53cc38b1c457,33/rest
+user_edi_link,user_user_edi_link,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,991,991,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+artifact_template,artif_templ_category,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,995,995,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+artifact,artifact_planning,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,999,999,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+invoice,invoice_category,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1001,1001,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24+9
+invoice,invoice_status,"[""invoice_status_id""]",invoice_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1003,1003,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,+9
+invoice,invoice_planning,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1005,1005,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24+9
+invoice_item,inv_item_invoice,"[""invoice_id""]",invoice,"[""id""]",,code/plandora/reference/r348/mysql.sql,1007,1007,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,+9
+tool_user,user_department,"[""department_id""]",department,"[""id""]",,code/plandora/reference/r348/mysql.sql,1009,1009,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+tool_user,user_area,"[""area_id""]",area,"[""id""]",,code/plandora/reference/r348/mysql.sql,1011,1011,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+tool_user,user_function,"[""function_id""]",function,"[""id""]",,code/plandora/reference/r348/mysql.sql,1013,1013,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+tool_user,user_company,"[""company_id""]",company,"[""id""]",,code/plandora/reference/r348/mysql.sql,1015,1015,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+customer,customer_user,"[""id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1017,1017,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+resource,resource_customer,"[""id"", ""project_id""]",customer,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1019,1019,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+leader,leader_resource,"[""id"", ""project_id""]",resource,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1021,1021,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+root,root_leader,"[""id"", ""project_id""]",leader,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1023,1023,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+customer,customer_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1025,1025,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+project,project_parent_project,"[""parent_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1027,1027,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+project,project_status_project,"[""project_status_id""]",project_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1029,1029,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+project,proj_company,"[""company_id""]",company,"[""id""]",,code/plandora/reference/r348/mysql.sql,1031,1031,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+requeriment,req_parent,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1033,1033,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+requeriment,req_cat,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1035,1035,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+project,project_parent,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1037,1037,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+requeriment,req_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1039,1039,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+requeriment,req_status_req,"[""requeriment_status_id""]",requeriment_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1041,1041,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+requeriment,req_user,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1043,1043,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+requeriment_history,req_hist_req,"[""requeriment_id""]",requeriment,"[""id""]",,code/plandora/reference/r348/mysql.sql,1045,1045,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+requeriment_history,req_hist_status,"[""requeriment_status_id""]",requeriment_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1047,1047,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+requeriment_history,req_hist_user,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1049,1049,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+project_history,prj_hist_prj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1051,1051,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+project_history,prj_hist_status,"[""project_status_id""]",project_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1053,1053,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+task,task_parent,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1055,1055,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+task,task_proj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1057,1057,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+task,task_req,"[""requeriment_id""]",requeriment,"[""id""]",,code/plandora/reference/r348/mysql.sql,1059,1059,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+task,task_cat,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1061,1061,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+task,task_task,"[""task_id""]",task,"[""id""]",,code/plandora/reference/r348/mysql.sql,1063,1063,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+resource_task,task_res_task,"[""task_id""]",task,"[""id""]",,code/plandora/reference/r348/mysql.sql,1065,1065,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+resource_task,res_res_task,"[""resource_id"", ""project_id""]",resource,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1067,1067,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+resource_task,res_task_status_task,"[""task_status_id""]",task_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1069,1069,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+resource_task,approver_res_task_fk,"[""approver_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1071,1071,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+task_history,task_hist_res_task,"[""task_id"", ""resource_id"", ""project_id""]",resource_task,"[""task_id"", ""resource_id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1073,1073,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+task_history,task_hist_status_task,"[""task_status_id""]",task_status,"[""id""]",,code/plandora/reference/r348/mysql.sql,1075,1075,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+task_history,task_hist_user,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1077,1077,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+resource_task_alloc,alloc_res_task,"[""task_id"", ""resource_id"", ""project_id""]",resource_task,"[""task_id"", ""resource_id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1079,1079,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+resource_task_alloc_plann,alloc_plan_res_task,"[""task_id"", ""resource_id"", ""project_id""]",resource_task,"[""task_id"", ""resource_id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1081,1081,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+report,report_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1083,1083,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+report,report_cat,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1085,1085,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+preference,user_preference,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1091,1091,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+meta_field,meta_field_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1093,1093,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+meta_field,meta_field_category,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1095,1095,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+additional_field,addinfo_field_planning,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1097,1097,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+category,cat_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1101,1101,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+occurrence,occur_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1103,1103,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+occurrence,occurrence_parent,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1105,1105,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+occurrence_dependency,occur_depend_planning,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1115,1115,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+risk,risk_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1121,1121,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+attachment,planning_attach,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1127,1127,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+discussion_topic,planning_disc_topic,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1131,1131,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+discussion_topic,user_disc_topic,"[""user_id""]",tool_user,"[""id""]",,code/plandora/reference/r348/mysql.sql,1135,1135,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+discussion,discussion_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1137,1137,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+discussion,discussion_category,"[""category_id""]",category,"[""id""]",,code/plandora/reference/r348/mysql.sql,1139,1139,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+plan_relation,plan_plan_relation,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1141,1141,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+resource_capacity,res_cap_resource,"[""resource_id"", ""project_id""]",resource,"[""id"", ""project_id""]",,code/plandora/reference/r348/mysql.sql,1151,1151,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24
+customer_function,cus_func_customer,"[""customer_id""]",customer,"[""id""]",,code/plandora/reference/r348/mysql.sql,1153,1153,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+customer_function,cus_func_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1155,1155,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+customer_function,cus_func_function,"[""function_id""]",function,"[""id""]",,code/plandora/reference/r348/mysql.sql,1157,1157,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+repository_file_project,proj_rep_file_proj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1159,1159,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+repository_file_plan,rep_file_plan_plan,"[""planning_id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1165,1165,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+repository_policy,rep_polic_prj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1167,1167,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
+cost,cost_project,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1169,1169,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24+9
+cost,cost_planning,"[""id""]",planning,"[""id""]",,code/plandora/reference/r348/mysql.sql,1171,1171,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,24+9
+cost_installment,cost_inst_cost,"[""cost_id""]",cost,"[""id""]",,code/plandora/reference/r348/mysql.sql,1173,1173,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,+9
+project_report,proj_rep_proj,"[""project_id""]",project,"[""id""]",,code/plandora/reference/r348/mysql.sql,1177,1177,SVN r348,2b3758fc7ef4cec36323ce3412999c897656a6dd,33/rest
