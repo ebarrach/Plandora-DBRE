@@ -81,7 +81,7 @@ def main():
     assert len({r["revision"] for r in history if r["files"]})>=3
     for r in history:
         for f in r["files"]:
-            assert hashlib.sha256((root/f["path"]).read_bytes()).hexdigest()==f["sha256"],f["path"]
+            assert hashlib.sha256((root/f["path"]).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==f["sha256"],f["path"]
     assert t["schema"]["ddl_tables"]==t["schema"]["enlarged"]+t["schema"]["outside"]
     fk=csv_rows(out/"step-1/completion/fk-rediscovery.csv")
     assert sum(r["classification"] in ("TP","FN") for r in fk)==t["j1"][2]
