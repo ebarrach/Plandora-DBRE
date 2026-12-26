@@ -478,7 +478,7 @@ def lss_diagram(out,lss,fks):
     svg=ET.Element("svg",xmlns="http://www.w3.org/2000/svg",width="1320",height=str(height))
     ET.SubElement(svg,"rect",width="1320",height=str(height),fill="#f3f6fb")
     svg_text(svg,24,32,"LSS 33 · usages statiques établis / statically evidenced usage",22)
-    svg_text(svg,24,52,"SVN r348 · périmètre proposé · validation pédagogique en attente",13)
+    svg_text(svg,24,52,"SVN r348 · périmètre validé par l’équipe enseignante",13)
     for name,columns,x,y,h in cards:
         ET.SubElement(svg,"rect",x=str(x),y=str(y),width="306",height=str(h),rx="5",fill="white",stroke="#7892ad")
         svg_text(svg,x+10,y+20,name,16)

@@ -32,7 +32,7 @@ Plandora DBRE is a database reverse engineering and assessment project carried o
 | J3 | What would a schema change break? | 10 distinct evolution scenarios and 1,253 structured evidence rows | [Scenarios](results/step-3/Step3_rapport.md) · [Register](results/step-3/completion/README.md) |
 | J4 | How good are the schema and the code? | Strengths, weaknesses and prioritised recommendations | [Schema](results/step-4/schema-quality/J4_1_schema_quality.md) · [Code](results/step-4/code-quality/J4_2_code_quality_report.md) · [Priorities](results/step-4/recommendations/J4_3_recommendations.md) |
 | Bonus A | How did the system evolve? | Revisions r120, r250, r348 and r350 compared, with a comment on overall quality | [Comparison](results/bonus-a/README.md) |
-| Bonus B | Does the method extend to more tables? | 9 cost and invoicing tables added (33 in total); 233 of 240 columns used | [Extension](results/bonus-b/README.md) |
+| Bonus B | Does the method extend to more tables? | 9 cost and invoicing tables added (33 in total), a scope confirmed by the teaching team; 233 of 240 columns used | [Extension](results/bonus-b/README.md) |
 
 The [technical index](results/TECHNICAL-INDEX.md) links each requirement to its evidence and lists the commands that were run.
 
@@ -157,7 +157,6 @@ Work starts on a branch created from `develop` and returns to `develop` through 
 - **Static analysis:** some SQL is built at runtime or stored in configuration. Its actual use cannot be established from the sources alone.
 - **Evolution scenarios:** they were studied on paper. No migration was run.
 - **Bonus A:** the Java comparison covers six DAO files and cannot be generalised to the whole application.
-- **Bonus B:** the technical work is complete, but the 33-table scope still awaits confirmation by the teaching team.
 - **Reference:** the Git snapshot is not certified byte-identical to a fresh SVN export; see [source provenance](legal/PROVENANCE.md).
 
 ## Academic context
