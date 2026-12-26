@@ -380,7 +380,8 @@ def history(root,out,parse,scope):
         files=[]
         for path in sorted((root/src).rglob("*")) if rev!=348 else [file,root/src/"release.txt",*sorted((root/src/"java/com/pandora/dao").glob("*.java"))]:
             if path.is_file():
-                files.append(dict(path=path.relative_to(root).as_posix(),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+                # Hash the Git-normalised LF content (the committed blob), so the manifest holds on CRLF and LF checkouts.
+                files.append(dict(path=path.relative_to(root).as_posix(),sha256=hashlib.sha256(path.read_bytes().replace(b"\r\n",b"\n")).hexdigest()))
         entries=[x for x in files if Path(x["path"]).name in {"TaskDAO.java","PlanningRelationDAO.java","ProjectDAO.java","DataAccess.java","InvoiceDAO.java","CostDAO.java"}]
         dao_paths={Path(x["path"]).name for x in entries}
         sample=list(root/x["path"] for x in entries)
@@ -399,7 +400,7 @@ def history(root,out,parse,scope):
         statistics.append(dict(revision=rev,ddl_tables=len(tables),scope_tables=len(selected),columns=sum(len(t["columns"]) for t in selected.values()),
             internal_fks=len(fk_map),dao_files=len(dao_paths),prepare_tokens=prepares,bind_tokens=binds,execute_tokens=linked,java_sql_spans=spans))
         manifest.append(dict(revision=rev,date_utc=date,message=message,reason=reason,url=f"{ORIGIN}/@{rev}",status="local reference snapshot" if rev==348 else "official SVN export, selected paths",
-            ddl_sha256=hashlib.sha256(file.read_bytes()).hexdigest(),files=files))
+            ddl_sha256=hashlib.sha256(file.read_bytes().replace(b"\r\n",b"\n")).hexdigest(),files=files))
         # J1 parser labels its entire input r348. Replace those labels with the actual historical provenance.
         fk_items=[dict(f,revision=f"SVN r{rev}",repository_revision="") for f in fk_map.values()]
         json_out(out/f"inventory-r{rev}.json",dict(revision=rev,scope=sorted(scope),in_scope=selected,

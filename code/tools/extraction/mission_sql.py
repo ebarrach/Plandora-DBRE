@@ -60,6 +60,9 @@ def sql_evidence(sql, tables):
             continue
         if not target_next[region]:
             continue
+        # A grouping parenthesis (not a derived SELECT) keeps the pending table target.
+        if t == '(' and tokens[i+1:i+2] != ['select']:
+            continue
         target_next[region] = False
         if t not in tables:
             if re.fullmatch(r'\w+', t):
@@ -86,6 +89,10 @@ def sql_evidence(sql, tables):
             scope = parents[scope]
         return None
 
+    # Any "AS name" declares a projection or table alias, never a source-column reference.
+    for i, t in enumerate(tokens):
+        if t == 'as' and i+1 < len(tokens):
+            declared.add(i+1)
     hits = {}
     uncertain = set()
     for i, (t, region) in enumerate(zip(tokens, regions)):

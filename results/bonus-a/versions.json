@@ -6,39 +6,39 @@
     "reason": "Ancienne version étiquetée dans le journal",
     "url": "https://svn.code.sf.net/p/plandora/code/@120",
     "status": "official SVN export, selected paths",
-    "ddl_sha256": "120965406c7fce49ca8c93097b65cce838a8b11581735d2b9de176e2b9fe98dc",
+    "ddl_sha256": "4c81db97f69636a4354a92870425646db77b3582a64a656cf5e36b4c4bdf638a",
     "files": [
       {
         "path": "code/experiments/bonus-a/r120/java/com/pandora/dao/CostDAO.java",
-        "sha256": "203216308390a35f9f9679fc8421984f08b88617a244ee078b1833092ad93848"
+        "sha256": "93c0ea9b0101d242e702b5ea9b088cede813311255d42c5949d64dc1d9c8210c"
       },
       {
         "path": "code/experiments/bonus-a/r120/java/com/pandora/dao/DataAccess.java",
-        "sha256": "5f3ecbc85aaf93de0f4486ab66f63d762556a2ae915ee6360ff8f078f9287efb"
+        "sha256": "0ab831c2e5a54f8fc545717898c51192358d3aa65200bb0820236478d5e7d936"
       },
       {
         "path": "code/experiments/bonus-a/r120/java/com/pandora/dao/InvoiceDAO.java",
-        "sha256": "d5f7d102dd3a92fd983dcd163c11fb2f4f4de87def2900b6dedcd327fbd312a3"
+        "sha256": "d67c2f0072f17b69699375c416c6c248d3e2c9fe3fe73f4bb1e19b029f2746e2"
       },
       {
         "path": "code/experiments/bonus-a/r120/java/com/pandora/dao/PlanningRelationDAO.java",
-        "sha256": "0b1a857bbf23360eb1140741ae7762773859c0162228c6abbf619c2b6898b4f5"
+        "sha256": "f0dae19bae01f7246a4c0008fa3fe3f2311948c816dac6419d85ec2af81d3315"
       },
       {
         "path": "code/experiments/bonus-a/r120/java/com/pandora/dao/ProjectDAO.java",
-        "sha256": "db3588ae17951e46f58a500fafc60ec8fe4802b9c3db5a61762c1927b62e735a"
+        "sha256": "716aa12e84fdda36c8699f3e647207fa0e976dc6261d4d5391cbcc27a18c3aee"
       },
       {
         "path": "code/experiments/bonus-a/r120/java/com/pandora/dao/TaskDAO.java",
-        "sha256": "49c3a4e46e0ccf7b005d93e9c871eb83e5b93eb6b9ab1e032766ad37132c7fca"
+        "sha256": "5fab626b0fc5c0c84bd653bac05e0c0b16e87392092a0565eaf63f42d3f1d5fa"
       },
       {
         "path": "code/experiments/bonus-a/r120/mysql.sql",
-        "sha256": "120965406c7fce49ca8c93097b65cce838a8b11581735d2b9de176e2b9fe98dc"
+        "sha256": "4c81db97f69636a4354a92870425646db77b3582a64a656cf5e36b4c4bdf638a"
       },
       {
         "path": "code/experiments/bonus-a/r120/release.txt",
-        "sha256": "c1b7db61d34fe78b70e32432197a09adf29fe9a1ab6adbdf2f661dd0b7096bc1"
+        "sha256": "49ede7bfca803e74c57088e1c78b47b38a1e4068b03e48d9ac4b1f23f8019059"
       }
     ]
   },
@@ -49,39 +49,39 @@
     "reason": "Snapshot intermédiaire SVN",
     "url": "https://svn.code.sf.net/p/plandora/code/@250",
     "status": "official SVN export, selected paths",
-    "ddl_sha256": "6df85ce6419cbf19882ac00d34c20c5c42c2103312bad9ca2b4a00cb61466072",
+    "ddl_sha256": "cce69ee5b66798172b8b590abb54ba59d494e1c3f6f5de7ec741be7711c03afd",
     "files": [
       {
         "path": "code/experiments/bonus-a/r250/java/com/pandora/dao/CostDAO.java",
-        "sha256": "5903ec33b6e584eb8375a355be64ababffb7521d5f67c81338f6e5a557a850b1"
+        "sha256": "0952e7f3689cec1fe644a60782cba3c3df96e80772678a7ba171ab41cd03b9b8"
       },
       {
         "path": "code/experiments/bonus-a/r250/java/com/pandora/dao/DataAccess.java",
-        "sha256": "317aad69e9e51dd988b53d4b249399daabc3683d31ab50d5cea266ea9afc8f54"
+        "sha256": "df0c4bf465c83590c8ddd43b30858d9f4016b9605d11f046a763a3ff4462df8b"
       },
       {
         "path": "code/experiments/bonus-a/r250/java/com/pandora/dao/InvoiceDAO.java",
-        "sha256": "f287d6ca2e6671d7bd3608048e31392cce5d0db0daa20cdabf68b7062809dbc2"
+        "sha256": "9f871f01a5468c79d3083355085a6f4ef4edba417afa07c85682d02495fbe12e"
       },
       {
         "path": "code/experiments/bonus-a/r250/java/com/pandora/dao/PlanningRelationDAO.java",
-        "sha256": "0b1a857bbf23360eb1140741ae7762773859c0162228c6abbf619c2b6898b4f5"
+        "sha256": "f0dae19bae01f7246a4c0008fa3fe3f2311948c816dac6419d85ec2af81d3315"
       },
       {
         "path": "code/experiments/bonus-a/r250/java/com/pandora/dao/ProjectDAO.java",
-        "sha256": "1c99c9d987092230dd87303f8e6b2e2a57d91151e041f1db5d9f2da88cc26c06"
+        "sha256": "56792608f883cce503116a3ce83274b473bebbdef7b3f07cc1d4dbcf76c8292e"
       },
       {
         "path": "code/experiments/bonus-a/r250/java/com/pandora/dao/TaskDAO.java",
-        "sha256": "2cd4db71b29b438bdba29e2ac9138d6f9eb3fbddaee1ac91d47e42abf0c08d98"
+        "sha256": "41dec2a741baf684b687c15ba3c1dbe07d680ecc77ca1912776e4d4a3eaf21a4"
       },
       {
         "path": "code/experiments/bonus-a/r250/mysql.sql",
-        "sha256": "6df85ce6419cbf19882ac00d34c20c5c42c2103312bad9ca2b4a00cb61466072"
+        "sha256": "cce69ee5b66798172b8b590abb54ba59d494e1c3f6f5de7ec741be7711c03afd"
       },
       {
         "path": "code/experiments/bonus-a/r250/release.txt",
-        "sha256": "698b3bfa7d19fa9212f6cb201ea05b086c21d4845d6b4af26f9f927a4b1c361b"
+        "sha256": "12acaa421e436538dcfd37827a0c67d6568542efcd8f5df88fedc17c683f81c3"
       }
     ]
   },
@@ -363,35 +363,35 @@
     "reason": "Révision récente indiquée par le dépôt officiel",
     "url": "https://svn.code.sf.net/p/plandora/code/@350",
     "status": "official SVN export, selected paths",
-    "ddl_sha256": "6108c984c437632b5d6d82dbde19f82101ecbb42f951566ce99f77f18dfb1ca8",
+    "ddl_sha256": "ea8544b7a3d52de504b29b8db5f42d6fc4fe77984951ff34ecf9a8dde12428c3",
     "files": [
       {
         "path": "code/experiments/bonus-a/r350/java/com/pandora/dao/CostDAO.java",
-        "sha256": "f223e93475eb85552a46450bc0b29f4d6515cb7f49a5f27b74d469b4074d332e"
+        "sha256": "dfb0e01cd4bf6773b15eb2f3c2bc527fcfef87903c2966173491231676c50989"
       },
       {
         "path": "code/experiments/bonus-a/r350/java/com/pandora/dao/DataAccess.java",
-        "sha256": "36c6263e20d213f5ace189baeeaec3b45eb71267b17e1c115740d60e51f183d5"
+        "sha256": "35abba7067456b2da9f5738a6243720b1684d5b1dda2835ce83a13a5a9c7dba7"
       },
       {
         "path": "code/experiments/bonus-a/r350/java/com/pandora/dao/InvoiceDAO.java",
-        "sha256": "f287d6ca2e6671d7bd3608048e31392cce5d0db0daa20cdabf68b7062809dbc2"
+        "sha256": "9f871f01a5468c79d3083355085a6f4ef4edba417afa07c85682d02495fbe12e"
       },
       {
         "path": "code/experiments/bonus-a/r350/java/com/pandora/dao/PlanningRelationDAO.java",
-        "sha256": "0b1a857bbf23360eb1140741ae7762773859c0162228c6abbf619c2b6898b4f5"
+        "sha256": "f0dae19bae01f7246a4c0008fa3fe3f2311948c816dac6419d85ec2af81d3315"
       },
       {
         "path": "code/experiments/bonus-a/r350/java/com/pandora/dao/ProjectDAO.java",
-        "sha256": "1db672b12cb740999c003fb910be97e0a17af6730a77beb6c9aedcd088ebf940"
+        "sha256": "73fcedf1ae583ac298271b26670a58d26ae7af77d9d8b1047dcca0e5deaabca1"
       },
       {
         "path": "code/experiments/bonus-a/r350/java/com/pandora/dao/TaskDAO.java",
-        "sha256": "b8aeffaf0c14952988c2c165c13b8831dcbb164aa48c0fa84e92daace439d849"
+        "sha256": "333fe423827e2b0ae38068bcdf002ef500ea911791d29c9ea56b9d50716ecf33"
       },
       {
         "path": "code/experiments/bonus-a/r350/mysql.sql",
-        "sha256": "6108c984c437632b5d6d82dbde19f82101ecbb42f951566ce99f77f18dfb1ca8"
+        "sha256": "ea8544b7a3d52de504b29b8db5f42d6fc4fe77984951ff34ecf9a8dde12428c3"
       },
       {
         "path": "code/experiments/bonus-a/r350/release.txt",
